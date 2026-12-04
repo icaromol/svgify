@@ -3,7 +3,9 @@
 
 const contentSecurityPolicy = [
   "default-src 'none'",
-  "script-src 'self'",
+  // wasm-unsafe-eval e o que permite compilar WebAssembly sem liberar eval() de JS.
+  // Sem isto o Inkvec nao instancia, e o erro aparece como falha do motor, nao da CSP.
+  "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self'",
   "img-src 'self' data:",
   "connect-src 'self'",
