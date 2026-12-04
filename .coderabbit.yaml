@@ -1,0 +1,21 @@
+language: en-US
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+    drafts: true
+  path_filters:
+    - "!**/*lock*"
+    - "!dist/**"
+    - "!coverage/**"
+    - "!docs/**"
+    - "!marketing/**"
+    - "!.claude/**"
+    - "!**/*.md"
+    - "!public/**"
+    - "!.github/ISSUE_TEMPLATE/**"
+    - "!.release-please-manifest.json"
+    - "!release-please-config.json"
+    - "!.husky/**"
+    - "!.gitignore"
+    - "!.mcp.json"

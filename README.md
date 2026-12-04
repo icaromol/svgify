@@ -1,0 +1,13 @@
+# Svgify
+
+Convert PNG and JPG logos into clean, editable SVG entirely in your browser. No upload, no account, no watermark.
+
+**Status:** pre-release.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports go through [SECURITY.md](SECURITY.md). By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+[MIT](LICENSE)
