@@ -7,7 +7,7 @@ const contentSecurityPolicy = [
   // Sem isto o Inkvec nao instancia, e o erro aparece como falha do motor, nao da CSP.
   "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self'",
-  "img-src 'self' data:",
+  "img-src 'self' data: blob:",
   "connect-src 'self'",
   "font-src 'self'",
   "manifest-src 'self'",
