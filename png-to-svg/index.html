@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Convert a PNG to SVG in your browser. Drop a logo or icon and download an editable SVG with no upload, no account and no watermark."
+    />
+    <link rel="canonical" href="https://svgify-two.vercel.app/png-to-svg" />
+    <title>PNG to SVG Converter: Free and Private | Svgify</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/">Svgify</a>
+        <p class="tagline">
+          PNG and JPG logos to clean, editable SVG. In your browser.
+        </p>
+      </header>
+
+      <nav class="site-nav" aria-label="Guides">
+        <a href="/png-to-svg" aria-current="page">PNG to SVG</a>
+        <a href="/vectorize-logo">Vectorize a logo</a>
+        <a href="/svg-converter">SVG converter</a>
+        <a href="/image-to-svg">Image to SVG</a>
+        <a href="/vs/pngtosvg">Svgify vs pngtosvg</a>
+      </nav>
+
+      <main>
+        <h1>PNG to SVG converter</h1>
+        <p class="lede">
+          A PNG is a grid of pixels. An SVG is a set of shapes and paths. Svgify
+          traces the edges in your PNG and writes those paths into an SVG file
+          you can open in Illustrator, Figma or Inkscape. The tracing runs in
+          this tab, so the image is never uploaded.
+        </p>
+
+        <div id="converter"></div>
+
+        <section>
+          <h2>How to convert a PNG to SVG</h2>
+          <ol>
+            <li>Drop a PNG into the box above, or click to choose a file.</li>
+            <li>
+              Wait for the preview. Svgify shows the original and the traced SVG
+              side by side, with the node count and file size.
+            </li>
+            <li>Download the SVG. It keeps the name of your PNG.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>What makes the SVG editable</h2>
+          <p>
+            Most automatic tracers follow every pixel boundary, so a simple logo
+            can come out with thousands of nodes. Svgify uses Inkvec, which fits
+            geometric shapes to the image. A clean logo often becomes a few
+            dozen primitives instead of thousands of points, which is the
+            difference between a file you can adjust by hand and one you cannot.
+          </p>
+          <p>
+            If the result still has many nodes, the page warns you before you
+            download. That usually means the source image has noise, gradients
+            or very fine detail rather than flat shapes.
+          </p>
+        </section>
+
+        <section>
+          <h2>When PNG to SVG works, and when it does not</h2>
+          <p>
+            Vectorizing works best on logos, icons, lettering and flat
+            illustrations with a small number of solid colors and clear edges.
+            It is a poor fit for photographs, soft shadows, gradients and
+            textures, because those need many colors and the traced file becomes
+            heavy and hard to edit.
+          </p>
+          <p>
+            Use a PNG at the largest size you have. A small, compressed PNG
+            loses edge detail before the tracer sees it, and the SVG inherits
+            that loss.
+          </p>
+        </section>
+
+        <section>
+          <h2>PNG or SVG: which one to keep</h2>
+          <p>
+            Keep the SVG when the image is a logo or an icon that must scale to a
+            sign, a print or a retina screen without blur. Keep the PNG when the
+            image is a photo or a screenshot with continuous color, where a
+            vector file would be larger and less accurate.
+          </p>
+        </section>
+
+        <section>
+          <h2>Other conversions</h2>
+          <p>
+            <a href="/vectorize-logo">Vectorize a logo</a> explains what makes a
+            source logo trace well. <a href="/svg-converter">SVG converter</a>
+            covers JPG and other inputs. <a href="/image-to-svg">Image to SVG</a>
+            explains the general raster to vector process. If you are comparing
+            tools, read <a href="/vs/pngtosvg">Svgify vs pngtosvg</a>.
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no
+        account, no tracking. <a href="/">Back to the converter</a>.
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

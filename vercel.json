@@ -3,6 +3,22 @@
   "framework": "vite",
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/png-to-svg", "destination": "/png-to-svg/index.html" },
+    {
+      "source": "/vectorize-logo",
+      "destination": "/vectorize-logo/index.html"
+    },
+    {
+      "source": "/svg-converter",
+      "destination": "/svg-converter/index.html"
+    },
+    { "source": "/image-to-svg", "destination": "/image-to-svg/index.html" },
+    {
+      "source": "/vs/pngtosvg",
+      "destination": "/vs/pngtosvg/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)\\.wasm",

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An SVG converter for PNG and JPG images that runs in your browser. Turn a bitmap into editable vector paths with no upload and no account."
+    />
+    <link rel="canonical" href="https://svgify-two.vercel.app/svg-converter" />
+    <title>SVG Converter for PNG and JPG | Svgify</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/">Svgify</a>
+        <p class="tagline">
+          PNG and JPG logos to clean, editable SVG. In your browser.
+        </p>
+      </header>
+
+      <nav class="site-nav" aria-label="Guides">
+        <a href="/png-to-svg">PNG to SVG</a>
+        <a href="/vectorize-logo">Vectorize a logo</a>
+        <a href="/svg-converter" aria-current="page">SVG converter</a>
+        <a href="/image-to-svg">Image to SVG</a>
+        <a href="/vs/pngtosvg">Svgify vs pngtosvg</a>
+      </nav>
+
+      <main>
+        <h1>SVG converter</h1>
+        <p class="lede">
+          Svgify converts PNG and JPG images into SVG by tracing their shapes.
+          The output is a vector file you can scale and edit, not a bitmap
+          wrapped in an SVG tag. Everything runs in the browser, so the image
+          stays on your computer.
+        </p>
+
+        <div id="converter"></div>
+
+        <section>
+          <h2>What this converter does</h2>
+          <p>
+            The page reads the pixels of your image, finds regions of color and
+            fits vector shapes to their edges. It writes those shapes as an SVG
+            and gives you a download. You see the node count and the file size
+            before saving, so you know whether the result is light enough to
+            edit.
+          </p>
+          <p>
+            Supported inputs are PNG and JPG. The file is processed locally with
+            WebAssembly and a web worker, so the tab does not upload anything.
+          </p>
+        </section>
+
+        <section>
+          <h2>SVG converter or vectorizer?</h2>
+          <p>
+            The two words describe the same job here. A converter takes a bitmap
+            and produces a vector approximation. A vectorizer does the same work
+            but usually lets you tune the trace. Svgify picks sensible settings
+            so you can convert in one step, and it reports when the result has
+            too many nodes to edit comfortably.
+          </p>
+        </section>
+
+        <section>
+          <h2>What the output is not</h2>
+          <p>
+            A traced SVG is not a perfect reconstruction of the original. Curves
+            are approximated, thin details can disappear and colors can shift
+            slightly. If you have the original vector file, use it. Tracing is
+            for the case where only a PNG or JPG exists.
+          </p>
+          <p>
+            Photographs do not convert well. They contain thousands of colors
+            and soft transitions, so the SVG becomes large and does not gain the
+            editing benefits of a vector file.
+          </p>
+        </section>
+
+        <section>
+          <h2>Related pages</h2>
+          <p>
+            <a href="/png-to-svg">PNG to SVG</a> explains the most common
+            conversion. <a href="/vectorize-logo">Vectorize a logo</a> covers
+            logo-specific advice. <a href="/image-to-svg">Image to SVG</a> covers
+            the general process. Read
+            <a href="/vs/pngtosvg">Svgify vs pngtosvg</a> if you are choosing a
+            tool.
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no
+        account, no tracking. <a href="/">Back to the converter</a>.
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

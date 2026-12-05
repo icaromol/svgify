@@ -1,10 +1,25 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 import { pageHeaders } from "./security-headers.ts";
+
+const page = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 export default defineConfig({
   // Playwright runs against `vite preview`, so e2e tests run under the real CSP.
   preview: { headers: { ...pageHeaders } },
-  build: { license: { fileName: "licenses.md" } },
+  build: {
+    license: { fileName: "licenses.md" },
+    rollupOptions: {
+      input: {
+        index: page("index.html"),
+        "png-to-svg": page("png-to-svg/index.html"),
+        "vectorize-logo": page("vectorize-logo/index.html"),
+        "svg-converter": page("svg-converter/index.html"),
+        "image-to-svg": page("image-to-svg/index.html"),
+        "vs-pngtosvg": page("vs/pngtosvg/index.html"),
+      },
+    },
+  },
   test: {
     include: ["src/**/*.test.ts", "*.test.ts"],
     passWithNoTests: true,
