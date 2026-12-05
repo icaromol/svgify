@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An honest comparison of Svgify and pngtosvg.com: features, privacy, price and where each tool is the better choice."
+    />
+    <link rel="canonical" href="https://svgify-two.vercel.app/vs/pngtosvg" />
+    <title>Svgify vs pngtosvg.com: An Honest Comparison</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/">Svgify</a>
+        <p class="tagline">
+          PNG and JPG logos to clean, editable SVG. In your browser.
+        </p>
+      </header>
+
+      <nav class="site-nav" aria-label="Guides">
+        <a href="/png-to-svg">PNG to SVG</a>
+        <a href="/vectorize-logo">Vectorize a logo</a>
+        <a href="/svg-converter">SVG converter</a>
+        <a href="/image-to-svg">Image to SVG</a>
+        <a href="/vs/pngtosvg" aria-current="page">Svgify vs pngtosvg</a>
+      </nav>
+
+      <main>
+        <h1>Svgify vs pngtosvg.com</h1>
+        <p class="lede">
+          pngtosvg.com has been online since 2018 and offers more features than
+          Svgify. If you need a palette editor, layers for a cutting machine or
+          registration marks for layered cutting, it is the stronger tool.
+          Svgify is built for one
+          thing: producing an SVG with few enough nodes to edit, without
+          uploading the file. This page explains where each one fits.
+        </p>
+
+        <div id="converter"></div>
+
+        <section>
+          <h2>Where pngtosvg.com is better</h2>
+          <p>
+            The service has a long track record and a large user base. Its public
+            pages report millions of visitors and thousands of reviews, which
+            Svgify cannot match as a new project. It also includes editing
+            features Svgify does not have:
+          </p>
+          <ul>
+            <li>A palette editor for changing the colors in the trace.</li>
+            <li>Layers shaped for cutting machines such as Cricut.</li>
+            <li>
+              Registration marks for layered cutting and a workflow around saved
+              projects.
+            </li>
+          </ul>
+          <p>
+            If those features are what you need, use pngtosvg.com. Svgify does
+            not try to replace them.
+          </p>
+        </section>
+
+        <section>
+          <h2>Where Svgify is different</h2>
+          <p>
+            Both tools trace the image in the browser, so neither sends your
+            file to a server. Svgify keeps the interface to a single step: drop
+            an image, check the result, download it.
+          </p>
+          <p>
+            The real difference is the node count. Svgify reports it before you
+            download and warns when a result is likely too dense to edit. The
+            goal is a file you can open in Illustrator or Inkscape and still
+            work with, not just a preview that looks right.
+          </p>
+        </section>
+
+        <section>
+          <h2>Side by side</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Aspect</th>
+                <th scope="col">Svgify</th>
+                <th scope="col">pngtosvg.com</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Where the file is processed</th>
+                <td>In your browser, not uploaded</td>
+                <td>In your browser</td>
+              </tr>
+              <tr>
+                <th scope="row">Account required</th>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <th scope="row">Palette editor</th>
+                <td>No</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">Layers for cutting machines</th>
+                <td>No</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">Node count shown before download</th>
+                <td>Yes</td>
+                <td>Not stated</td>
+              </tr>
+              <tr>
+                <th scope="row">Track record</th>
+                <td>New, pre-release</td>
+                <td>Online since 2018</td>
+              </tr>
+              <tr>
+                <th scope="row">Price</th>
+                <td>Free</td>
+                <td>Free</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            The table reflects what each site offers at the time of writing. If
+            a detail changes, the other site's own page is the source of truth.
+          </p>
+        </section>
+
+        <section>
+          <h2>Which one to choose</h2>
+          <p>
+            Choose pngtosvg.com if you want a mature editor with palette
+            controls and cutting-machine layers. Choose Svgify if you want a
+            quick, private trace of a logo or icon and care about the SVG staying
+            editable. You can use both: Svgify for a private first pass, and a
+            full editor when the job needs one.
+          </p>
+        </section>
+
+        <section>
+          <h2>Related pages</h2>
+          <p>
+            <a href="/png-to-svg">PNG to SVG</a>,
+            <a href="/vectorize-logo">Vectorize a logo</a>,
+            <a href="/svg-converter">SVG converter</a> and
+            <a href="/image-to-svg">Image to SVG</a> cover the conversion in
+            more detail.
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no
+        account, no tracking. <a href="/">Back to the converter</a>.
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
