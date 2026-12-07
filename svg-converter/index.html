@@ -5,17 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="An SVG converter for PNG and JPG images that runs in your browser. Turn a bitmap into editable vector paths with no upload and no account."
+      content="An SVG converter for PNG, JPG, WEBP, GIF, BMP and AVIF images that runs in your browser. Turn a bitmap into editable vector paths with no upload and no account."
     />
     <link rel="canonical" href="https://svgify-two.vercel.app/svg-converter" />
-    <title>SVG Converter for PNG and JPG | Svgify</title>
+    <title>SVG Converter for PNG, JPG, WEBP and More | Svgify</title>
   </head>
   <body>
     <div class="page">
       <header class="site-header">
         <a class="brand" href="/">Svgify</a>
         <p class="tagline">
-          PNG and JPG logos to clean, editable SVG. In your browser.
+          PNG, JPG, WEBP, GIF, BMP and AVIF to clean, editable SVG. In your
+          browser.
         </p>
       </header>
 
@@ -30,10 +31,10 @@
       <main>
         <h1>SVG converter</h1>
         <p class="lede">
-          Svgify converts PNG and JPG images into SVG by tracing their shapes.
-          The output is a vector file you can scale and edit, not a bitmap
-          wrapped in an SVG tag. Everything runs in the browser, so the image
-          stays on your computer.
+          Svgify converts PNG, JPG, WEBP, GIF, BMP and AVIF images into SVG by
+          tracing their shapes. The output is a vector file you can scale and
+          edit, not a bitmap wrapped in an SVG tag. Everything runs in the
+          browser, so the image stays on your computer.
         </p>
 
         <div id="converter"></div>
@@ -48,8 +49,9 @@
             edit.
           </p>
           <p>
-            Supported inputs are PNG and JPG. The file is processed locally with
-            WebAssembly and a web worker, so the tab does not upload anything.
+            Supported inputs are PNG, JPG, WEBP, GIF, BMP and AVIF. The file is
+            processed locally with WebAssembly and a web worker, so the tab does
+            not upload anything.
           </p>
         </section>
 
@@ -70,7 +72,7 @@
             A traced SVG is not a perfect reconstruction of the original. Curves
             are approximated, thin details can disappear and colors can shift
             slightly. If you have the original vector file, use it. Tracing is
-            for the case where only a PNG or JPG exists.
+            for the case where only a bitmap exists.
           </p>
           <p>
             Photographs do not convert well. They contain thousands of colors

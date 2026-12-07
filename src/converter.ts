@@ -2,10 +2,21 @@ import { cancelTrace, traceImage } from "./inkvec";
 
 const NODE_WARNING_THRESHOLD = 500;
 
+const SUPPORTED_TYPES = [
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "image/bmp",
+  "image/avif",
+];
+
+const FORMATS = "PNG, JPG, WEBP, GIF, BMP or AVIF";
+
 const MARKUP = `
   <label class="dropzone" id="dropzone" for="file">
-    <input id="file" type="file" accept="image/png,image/jpeg" hidden />
-    <span class="dropzone-title">Drop a PNG or JPG logo here</span>
+    <input id="file" type="file" accept="${SUPPORTED_TYPES.join(",")}" hidden />
+    <span class="dropzone-title">Drop a PNG, JPG, WEBP, GIF, BMP or AVIF image here</span>
     <span class="dropzone-hint">or click to choose a file</span>
     <span class="privacy">Your image never leaves this tab.</span>
   </label>
@@ -96,8 +107,8 @@ export function mountConverter(root: HTMLElement): void {
     cancelTrace();
     resetResult();
 
-    if (!file.type.startsWith("image/")) {
-      setStatus("Choose a PNG or JPG image.", "error");
+    if (file.type && !SUPPORTED_TYPES.includes(file.type)) {
+      setStatus(`That file type is not supported. Choose ${FORMATS}.`, "error");
       return;
     }
 
@@ -131,7 +142,10 @@ export function mountConverter(root: HTMLElement): void {
     } catch (error) {
       if (current !== run) return;
       const message = error instanceof Error ? error.message : String(error);
-      setStatus(`Could not vectorize this image: ${message}`, "error");
+      setStatus(
+        `Could not read this image (${message}). Choose a ${FORMATS} file your browser can decode.`,
+        "error",
+      );
       result.hidden = true;
     }
   }
