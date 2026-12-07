@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/icaromol/svgify/compare/v1.0.0...v1.1.0) (2026-12-07)
+
+
+### Features
+
+* any image format (WEBP, GIF, BMP, AVIF) + PT-BR landing for logos ([#6](https://github.com/icaromol/svgify/issues/6)) ([d3f8a56](https://github.com/icaromol/svgify/commit/d3f8a5629c731a1c45cb7a6bb11fa810c7566199))
+
 ## 1.0.0 (2026-12-05)
 
 
