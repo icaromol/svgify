@@ -6,15 +6,20 @@ Where the project runs, what it costs, and how to move it without a rewrite. Ski
 
 | Piece | What it consumes | Weight |
 | --- | --- | --- |
+| Static pages and assets | Bandwidth on the host | Small: pages are 2 to 7 kB, initial JS about 50 kB brotli |
+| The Inkvec WASM binary | Bandwidth, once per visitor, then cached as immutable | The heaviest asset: about 5.3 MB raw, 1.9 MB gzip |
+| Tracing | The visitor's CPU, in a Web Worker | Nothing on the host: there is no backend |
 
 ## Options compared
 
 | Option | Cost | Relevant limits | Commercial use | Notes |
 | --- | --- | --- | --- | --- |
+| Vercel (chosen) | Free tier in use | Not checked for this file: read the plan page and record the date before relying on a number | A free tier can be non-commercial only: check before adding ads or donations | Static output, WASM served as `application/wasm`, headers from `vercel.json` |
+| Another static host | Not checked | Not checked | Not checked | The exit path: `dist/` is plain static files, but the headers and rewrites in `vercel.json` would be rewritten for the new host |
 
 ## Decision
 
-What was chosen, the reason, and the exit path. Build the exit path (a container image, a second target) in CI from the start, so it is tested before it is needed.
+D-003: Vercel at `svgify-two.vercel.app` until a custom domain is bought (SVG-14). Reason: the build is static, the WASM needs the right content type and immutable caching, and the CSP is applied from `vercel.json`. Exit path: `dist/` is plain static files, so moving means re-creating the headers and rewrites on the new host. No second target is built in CI yet, so that path is untested.
 
 ## Platform caveats
 
@@ -37,13 +42,16 @@ If the host builds fork PRs, keep its fork protection on. Authorize a fork's dep
 
 ## Portable layout
 
-How the code is split so that leaving the host means swapping one entry file.
+All behavior is in the static build: pages, one shared converter module and the Worker. The host-specific pieces are only `vercel.json` (rewrites, headers, cache rules) and the Vercel project settings. Leaving the host means re-creating those two things.
 
 ## When to move, and where
 
 | Trigger | Target |
 | --- | --- |
+| The free tier blocks commercial use and the project needs ads or donations | A paid Vercel plan or another static host |
+| A backend becomes necessary (excluded by D-002 today) | Revisit hosting together with that decision |
 
 ## Sources
 
-Links with the access date.
+- `vercel.json` and `docs/product/decisions.md` (D-003), read 2026-12-07.
+- Vercel pricing and limits: not read for this file. Check the plan page and record the date before citing any number.

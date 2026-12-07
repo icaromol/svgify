@@ -16,6 +16,7 @@ These come from the owner's account and plugins, so another machine or contribut
 
 | Server | State | Used for | Notes |
 | --- | --- | --- | --- |
+| None recorded | Checked 2026-12-07 | - | Nothing from the owner's account is needed to build, test or deploy this project |
 
 Creating or changing anything on a hosting provider needs the owner's go. Read-only checks are fine. Team and project ids are not recorded here: this file goes public with the repo.
 

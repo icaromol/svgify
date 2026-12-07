@@ -4,9 +4,13 @@ Thanks for helping. This project has one maintainer, so a small, focused pull re
 
 ## Scope
 
-Svgify: Convert PNG and JPG logos into clean, editable SVG entirely in your browser. No upload, no account, no watermark.
+Svgify: convert PNG, JPG, WEBP, GIF, BMP and AVIF images into clean, editable SVG entirely in your browser. No upload, no account, no watermark.
 
-A change belongs here if it serves that purpose. Write the non-goals here, so people can see them before they spend time: what the project will not do, and any promise (privacy, compatibility, size) that a change must keep.
+A change belongs here if it serves that purpose.
+
+**Non-goals:** a backend or any server-side processing, accounts, analytics or tracking, watermarks, paid tiers, and vectorizing photos with gradients (the engine is built for flat logos). Batch, API and accounts are on hold until demand shows up (SVG-15).
+
+**Promises a change must keep:** nothing is uploaded (the CSP keeps `connect-src 'self'`), no analytics or third-party requests, the initial JS stays inside the size budget, and every accepted format is covered by an end to end test.
 
 ## When to open an issue first
 
@@ -23,7 +27,24 @@ A feature pull request with no accepted issue will probably be closed, and the t
 
 ## Setup
 
-Document here, in this order: the runtime and tool versions, the install command, how to start the project, and one table with the commands (check, test, build) and what each does. Run the checks before you push.
+Needs Node 24 or newer and pnpm 12 (`packageManager` in `package.json`).
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `pnpm check` | Biome (warnings are errors) and the TypeScript build |
+| `pnpm test` | Unit tests (Vitest) |
+| `pnpm test:coverage` | Unit tests with the coverage thresholds CI enforces |
+| `pnpm build` | The production build into `dist/` |
+| `pnpm test:e2e` | Playwright on Chromium; builds and serves the site first (run `pnpm exec playwright install chromium` once) |
+| `pnpm test:e2e:all` | Playwright on Chromium, Firefox and WebKit |
+| `pnpm size` | The bundle budgets, run after a build |
+
+Run the checks before you push.
 
 ## Branches
 
