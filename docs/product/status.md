@@ -1,10 +1,10 @@
 # Status
 
-Updated: 2026-12-05
+Updated: 2026-12-07
 
 ## Milestone: v1
 
-**Shipped.** 5 of 5 `Must` done · 0 in review · 1 in progress (docs) · 0 ready · 1 blocked. Full list in [backlog.md](backlog.md).
+**Shipped.** v1 `Must` 5 of 5 done · 0 in review · 0 in progress · 0 ready · 1 blocked (`SVG-14`). Post-v1 `Must` still open: `SVG-6`. Full list in [backlog.md](backlog.md).
 
 v1.0.0 is released and live at https://svgify-two.vercel.app. The remaining work is post-v1 hardening and go-public risk, not v1 scope.
 
@@ -15,10 +15,9 @@ v1.0.0 is released and live at https://svgify-two.vercel.app. The remaining work
 | ID | Item | Owner | Status |
 | --- | --- | --- | --- |
 | SVG-6 | Go-public verification pass (gitleaks, private-data search, claims audit) | Ícaro + git owner | Open |
-| SVG-13 | Commit `.coderabbit.yaml`; fetch and fast-forward `main` | git owner | Open |
 | SVG-9 | Fix coverage config and add unit tests for pure logic | quality lane | Open |
 | SVG-7 | E2E test for the conversion path | quality lane | Open |
-| SVG-4 | Commit the rebuilt product docs | pm | In progress |
+| SVG-10 | Fill doc placeholders (`quality.md`, `tooling.md`, `hosting.md`, `CONTRIBUTING.md`) | quality lane | Open |
 
 ## Next
 

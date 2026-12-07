@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Converta seu logo pra SVG editável no navegador. PNG, JPG, WEBP, GIF, BMP ou AVIF vira vetor com poucos nós. Sem upload, sem conta, sem marca d'água."
+    />
+    <link rel="canonical" href="https://svgify-two.vercel.app/converta-logo-pra-svg" />
+    <title>Converta seu logo pra SVG, grátis, no navegador | Svgify</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Svgify: converta seu logo pra SVG",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Qualquer navegador moderno",
+        "url": "https://svgify-two.vercel.app/converta-logo-pra-svg",
+        "inLanguage": "pt-BR",
+        "description": "Converte logos PNG, JPG, WEBP, GIF, BMP e AVIF em SVG editável, inteiro no navegador.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/">Svgify</a>
+        <p class="tagline">Logo em PNG, JPG ou outro formato vira SVG editável. No navegador.</p>
+      </header>
+
+      <nav class="site-nav" aria-label="Guias">
+        <a href="/png-to-svg">PNG to SVG</a>
+        <a href="/vectorize-logo">Vectorize a logo</a>
+        <a href="/svg-converter">SVG converter</a>
+        <a href="/image-to-svg">Image to SVG</a>
+        <a href="/vs/pngtosvg">Svgify vs pngtosvg</a>
+        <a href="/converta-logo-pra-svg" aria-current="page">Logo pra SVG (PT)</a>
+      </nav>
+
+      <main>
+        <h1>CONVERTA SEU LOGO PRA SVG</h1>
+        <p class="lede">
+          Solta o arquivo do logo e baixa um SVG feito de formas editáveis.
+          PNG, JPG, JPEG, WEBP, GIF, BMP ou AVIF. O logo é vetorizado no seu
+          computador: nada é enviado, não precisa de conta e não tem marca
+          d'água.
+        </p>
+
+        <div id="converter"></div>
+
+        <section>
+          <h2>Por que SVG pra logo</h2>
+          <p>
+            SVG não perde nitidez. O mesmo arquivo serve pro cartão de visita,
+            pro cabeçalho do site e pra um letreiro grande. Dá pra trocar cor e
+            mexer nas formas no Illustrator, no Figma ou no Inkscape, coisa que
+            um PNG não deixa fazer porque guarda só uma grade de pixels.
+          </p>
+        </section>
+
+        <section>
+          <h2>Poucos nós, pra você conseguir editar</h2>
+          <p>
+            Vetorizador automático costuma transformar um logo simples em
+            milhares de pontos. O arquivo parece certo, mas abre como uma malha
+            densa, difícil de selecionar e de mudar. O Svgify encaixa formas
+            geométricas na imagem, então um logo limpo cai em dezenas ou poucas
+            centenas de nós.
+          </p>
+          <p>
+            No nosso teste interno com 31 logos reais, 14 abriram limpos (menos
+            de 150 nós) no Svgify. O VTracer entregou 0 de 31. O melhor caso foi
+            o emblema da Pepsi: 17 nós contra 903. Esse é o melhor caso, não a
+            média: a média foi de 716 nós, e logo com degradê, sombra ou foto
+            sai pesado. A página mostra a contagem de nós antes do download e
+            avisa quando o resultado tende a ser difícil de editar.
+          </p>
+        </section>
+
+        <section>
+          <h2>O que ajuda o logo a vetorizar bem</h2>
+          <p>
+            Formas chapadas, cores sólidas e bordas limpas dão o melhor
+            resultado. Logotipos só de texto, marcas simples e ícones costumam
+            funcionar bem. Comece pelo maior e mais limpo arquivo que você
+            tiver: um logo pequeno, salvo de um site, já perdeu o detalhe de
+            borda que o vetorizador precisa, e nenhuma ferramenta recupera isso.
+          </p>
+        </section>
+
+        <section>
+          <h2>Confira antes de usar</h2>
+          <p>
+            Compare o SVG com o original e abra o arquivo baixado no seu
+            editor, dando zoom em curvas e cantos. É uma aproximação, então
+            detalhes pequenos podem mudar. Se o logo precisa ser exato e você
+            ainda tem o vetor original, use o original. Vetorizar serve pra
+            quando o arquivo-fonte se perdeu e só sobrou a imagem.
+          </p>
+        </section>
+
+        <section>
+          <h2>Outras páginas</h2>
+          <p>
+            <a href="/vectorize-logo">Vectorize a logo</a> é a versão em inglês
+            desta página. <a href="/png-to-svg">PNG to SVG</a> explica o
+            formato. <a href="/vs/pngtosvg">Svgify vs pngtosvg</a> traz uma
+            comparação honesta com o incumbente.
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        Roda inteiro no seu navegador com o Inkvec (Apache-2.0). Sem upload,
+        sem conta, sem rastreamento. <a href="/">Voltar ao conversor</a>.
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
