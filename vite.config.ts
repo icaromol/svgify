@@ -17,6 +17,7 @@ export default defineConfig({
         "svg-converter": page("svg-converter/index.html"),
         "image-to-svg": page("image-to-svg/index.html"),
         "vs-pngtosvg": page("vs/pngtosvg/index.html"),
+        "converta-logo-pra-svg": page("converta-logo-pra-svg/index.html"),
       },
     },
   },

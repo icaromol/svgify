@@ -17,6 +17,10 @@
     {
       "source": "/vs/pngtosvg",
       "destination": "/vs/pngtosvg/index.html"
+    },
+    {
+      "source": "/converta-logo-pra-svg",
+      "destination": "/converta-logo-pra-svg/index.html"
     }
   ],
   "headers": [

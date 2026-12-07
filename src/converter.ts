@@ -11,14 +11,62 @@ const SUPPORTED_TYPES = [
   "image/avif",
 ];
 
-const FORMATS = "PNG, JPG, WEBP, GIF, BMP or AVIF";
+const PT = document.documentElement.lang.toLowerCase().startsWith("pt");
+
+const T = PT
+  ? {
+      formats: "PNG, JPG, WEBP, GIF, BMP ou AVIF",
+      drop: "Solte aqui o logo (PNG, JPG, WEBP, GIF, BMP ou AVIF)",
+      hint: "ou clique para escolher o arquivo",
+      privacy: "A imagem nunca sai desta aba.",
+      original: "Original",
+      vector: "SVG",
+      download: "Baixar SVG",
+      downloadNamed: (n: string) => `Baixar ${n}`,
+      reading: "Lendo a imagem…",
+      tracing: "Vetorizando…",
+      unsupported: (f: string) =>
+        `Esse tipo de arquivo não é aceito. Escolha ${f}.`,
+      failed: (m: string, f: string) =>
+        `Não consegui abrir essa imagem (${m}). Escolha um arquivo ${f} que o seu navegador consiga ler.`,
+      heavy: (n: number) =>
+        `Esse resultado tem ${n} nós, então pode ser difícil de editar. Tente um logo mais simples ou uma imagem de origem mais limpa.`,
+      details: (n: number, size: string, s: string) =>
+        `${n} nós · ${size} · ${s} s`,
+      alt: "Original",
+      altVector: "SVG vetorizado",
+    }
+  : {
+      formats: "PNG, JPG, WEBP, GIF, BMP or AVIF",
+      drop: "Drop a PNG, JPG, WEBP, GIF, BMP or AVIF image here",
+      hint: "or click to choose a file",
+      privacy: "Your image never leaves this tab.",
+      original: "Original",
+      vector: "SVG",
+      download: "Download SVG",
+      downloadNamed: (n: string) => `Download ${n}`,
+      reading: "Reading image…",
+      tracing: "Vectorizing…",
+      unsupported: (f: string) =>
+        `That file type is not supported. Choose ${f}.`,
+      failed: (m: string, f: string) =>
+        `Could not read this image (${m}). Choose a ${f} file your browser can decode.`,
+      heavy: (n: number) =>
+        `This result has ${n} nodes, so it may be hard to edit. Try a simpler logo or a cleaner source image.`,
+      details: (n: number, size: string, s: string) =>
+        `${n} nodes · ${size} · ${s} s`,
+      alt: "Original",
+      altVector: "Vectorized SVG",
+    };
+
+const FORMATS = T.formats;
 
 const MARKUP = `
   <label class="dropzone" id="dropzone" for="file">
     <input id="file" type="file" accept="${SUPPORTED_TYPES.join(",")}" hidden />
-    <span class="dropzone-title">Drop a PNG, JPG, WEBP, GIF, BMP or AVIF image here</span>
-    <span class="dropzone-hint">or click to choose a file</span>
-    <span class="privacy">Your image never leaves this tab.</span>
+    <span class="dropzone-title">${T.drop}</span>
+    <span class="dropzone-hint">${T.hint}</span>
+    <span class="privacy">${T.privacy}</span>
   </label>
 
   <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -26,22 +74,22 @@ const MARKUP = `
   <section class="result" id="result" hidden>
     <div class="previews">
       <div class="panel">
-        <h2>Original</h2>
+        <h2>${T.original}</h2>
         <div class="preview">
-          <img id="original" alt="Original" />
+          <img id="original" alt="${T.alt}" />
         </div>
       </div>
       <div class="panel">
-        <h2>SVG</h2>
+        <h2>${T.vector}</h2>
         <div class="preview">
-          <img id="vector" alt="Vectorized SVG" />
+          <img id="vector" alt="${T.altVector}" />
         </div>
       </div>
     </div>
 
     <div class="actions">
       <button class="download" id="download" type="button" disabled>
-        Download SVG
+        ${T.download}
       </button>
       <p class="details" id="details"></p>
     </div>
@@ -91,7 +139,7 @@ export function mountConverter(root: HTMLElement): void {
     result.hidden = true;
     warning.hidden = true;
     download.disabled = true;
-    download.textContent = "Download SVG";
+    download.textContent = T.download;
     downloadName = "logo.svg";
     details.textContent = "";
     original.removeAttribute("src");
@@ -108,16 +156,16 @@ export function mountConverter(root: HTMLElement): void {
     resetResult();
 
     if (file.type && !SUPPORTED_TYPES.includes(file.type)) {
-      setStatus(`That file type is not supported. Choose ${FORMATS}.`, "error");
+      setStatus(T.unsupported(FORMATS), "error");
       return;
     }
 
-    setStatus("Reading image…", "busy");
+    setStatus(T.reading, "busy");
     originalUrl = URL.createObjectURL(file);
     original.src = originalUrl;
 
     try {
-      setStatus("Vectorizing…", "busy");
+      setStatus(T.tracing, "busy");
       const trace = await traceImage(file);
       if (current !== run) return;
 
@@ -128,12 +176,16 @@ export function mountConverter(root: HTMLElement): void {
       const name = file.name.replace(/\.[^.]+$/, "") || "logo";
       downloadName = `${name}.svg`;
       download.disabled = false;
-      download.textContent = `Download ${downloadName}`;
+      download.textContent = T.downloadNamed(downloadName);
 
-      details.textContent = `${trace.nodes} nodes · ${formatBytes(blob.size)} · ${(trace.milliseconds / 1000).toFixed(1)} s`;
+      details.textContent = T.details(
+        trace.nodes,
+        formatBytes(blob.size),
+        (trace.milliseconds / 1000).toFixed(1),
+      );
 
       if (trace.nodes > NODE_WARNING_THRESHOLD) {
-        warning.textContent = `This result has ${trace.nodes} nodes, so it may be hard to edit. Try a simpler logo or a cleaner source image.`;
+        warning.textContent = T.heavy(trace.nodes);
         warning.hidden = false;
       }
 
@@ -142,10 +194,7 @@ export function mountConverter(root: HTMLElement): void {
     } catch (error) {
       if (current !== run) return;
       const message = error instanceof Error ? error.message : String(error);
-      setStatus(
-        `Could not read this image (${message}). Choose a ${FORMATS} file your browser can decode.`,
-        "error",
-      );
+      setStatus(T.failed(message, FORMATS), "error");
       result.hidden = true;
     }
   }
