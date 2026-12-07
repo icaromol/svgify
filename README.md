@@ -2,7 +2,7 @@
 
 Convert PNG and JPG logos into clean, editable SVG entirely in your browser. No upload, no account, no watermark.
 
-**Status:** pre-release.
+**Status:** v1.0.0, live at https://svgify-two.vercel.app.
 
 ## Contributing
 
