@@ -1,20 +1,20 @@
 # Quality standard
 
-What a change has to meet before it merges. CI enforces most of it; the rest is review. [CONTRIBUTING.md](../CONTRIBUTING.md) covers the workflow, this file covers the bar. Fill in each section; delete what the project does not need.
+What a change has to meet before it merges. CI enforces most of it; the rest is review. [CONTRIBUTING.md](../CONTRIBUTING.md) covers the workflow, this file covers the bar. Each section below is the bar for this project.
 
 ## Language and style
 
-- Language settings that make mistakes fail the build (strict mode, no implicit any).
-- One tool for lint and format, run with warnings as errors so a warning fails CI.
-- File naming convention.
+- TypeScript with strict settings (`tsc --build`), so a type mistake fails the build.
+- Biome for lint and format, run as `biome check --error-on-warnings`, so a warning fails CI.
+- File names are kebab-case; SEO pages are `<route>/index.html`.
 - Comments: none unless the reason is not obvious from the code. Explain why, never what.
 
 ## Tests
 
 | Layer | Tool | Required for |
 | --- | --- | --- |
-| Unit | | |
-| End to end | | |
+| Unit | Vitest (`pnpm test`) | Pure logic: security headers, license allowlist |
+| End to end | Playwright (`pnpm test:e2e`) | Every user path: converting each accepted format, an unsupported file, the PT-BR logo page, accessibility |
 
 - A bug fix comes with a test that fails without the fix.
 - Coverage thresholds apply only to the folders where a number means something. A project-wide number rewards testing easy code.
@@ -22,19 +22,19 @@ What a change has to meet before it merges. CI enforces most of it; the rest is 
 
 ## Accessibility
 
-Target level, how it is checked automatically, and what is checked by hand.
+Target: WCAG 2.1 AA (Q-005). `e2e/a11y.spec.ts` runs axe (`@axe-core/playwright`) with the `wcag2a`, `wcag2aa`, `wcag21a` and `wcag21aa` tags on the home page and every SEO page; any violation fails CI. By hand, before a release: keyboard-only upload and download, and a screen reader pass over the result region. Automated checks do not cover everything, so the manual pass stays.
 
 ## Performance
 
-Budgets, how they are measured in CI, and what happens when one is exceeded. A budget sits just above the measured size, so growth is a decision, not drift. Raising a budget is the owner's decision and gets logged.
+`pnpm size` (size-limit, brotli) runs in CI with two budgets: initial JS 50 kB and all JS 200 kB, set in `package.json`. The WASM binary is served separately with immutable caching and is not in those numbers. A budget sits just above the measured size, so growth is a decision, not drift. Raising a budget is the owner's decision and gets logged.
 
 ## Supported platforms
 
 | Where | What runs |
 | --- | --- |
-| Every PR | |
-| `main` | |
-| By hand, before a release | |
+| Every PR | Chromium end to end; Firefox and WebKit end to end; Vercel preview |
+| `main` | The same checks, then the production deploy on Vercel |
+| By hand, before a release | Convert one real logo in the desktop browsers and on a phone, then open the SVG in an editor and zoom the curves |
 
 ## Errors and user messages
 
@@ -64,10 +64,23 @@ A change is done when:
 
 | Job | Runs on | What it does |
 | --- | --- | --- |
-| Verify | Every PR and `main` | |
+| Verify | Every PR and `main` | `pnpm check`, `pnpm test:coverage`, `pnpm build`, `scripts/check-dist.mjs`, `pnpm size`, `pnpm audit --audit-level=high`, `scripts/check-licenses.mjs` |
+| E2E (Chromium) | Every PR and `main` | `pnpm test:e2e` |
+| E2E (Firefox, WebKit) | Every PR and `main` | Playwright on Firefox and WebKit |
+| PR title | Every PR | Conventional Commits check |
 
 Workflows have read-only permissions, pin every action to a full commit SHA and do not persist credentials. `.github/workflows/security.yml` runs zizmor on any PR that touches a workflow.
 
 ## Project layout
 
-A short tree of the folders and the one-line purpose of each. Keep it current: this is the first thing a new session reads.
+| Path | Purpose |
+| --- | --- |
+| `index.html`, `<route>/index.html` | The home page and each flat static SEO page; each mounts the converter |
+| `src/converter.ts` | The upload, preview and download UI, with EN and PT-BR strings keyed off `<html lang>` |
+| `src/inkvec.ts`, `src/trace-worker.ts` | Tracing with the Inkvec WASM module in a Web Worker |
+| `src/vendor/` | The vendored Inkvec build |
+| `security-headers.ts` | Pure logic for the headers that `vercel.json` applies |
+| `scripts/` | `check-dist.mjs`, `check-licenses.mjs`, repo setup helpers |
+| `e2e/` | Playwright specs and image fixtures |
+| `public/` | `sitemap.xml`, `robots.txt` and static assets |
+| `docs/` | Product docs, quality bar, hosting, tooling, lessons |
