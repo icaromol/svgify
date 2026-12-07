@@ -191,6 +191,41 @@
   margin-top: var(--space-7);
 }
 
+/* ---------- Hero grid ---------- */
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: var(--space-6);
+  min-height: calc(100svh - 4.5rem);
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-5);
+  align-content: center;
+}
+
+.hero h1 {
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 1.6rem + 3vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.hero .lede {
+  max-width: 36ch;
+  color: var(--text-muted);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.hero .note {
+  color: var(--text-muted);
+}
+
 /* Section divider: four blocks of the mark's ramp, then a hairline. */
 .copy > section.ruled::before {
   content: "";
@@ -465,6 +500,20 @@
 /* ---------- Desktop ---------- */
 
 @media (min-width: 64rem) {
+  .hero-grid {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--space-5);
+    align-items: center;
+  }
+
+  .hero {
+    grid-column: 1 / span 6;
+  }
+
+  #app {
+    grid-column: 7 / -1;
+  }
+
   .glance {
     grid-template-columns: repeat(12, 1fr);
   }

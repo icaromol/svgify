@@ -130,6 +130,10 @@ main thead th {
   letter-spacing: 0.02em;
 }
 
+.hero .formats-badge {
+  margin: 0;
+}
+
 /* ---------- Converter ---------- */
 
 #converter {
