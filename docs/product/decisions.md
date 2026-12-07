@@ -6,19 +6,79 @@ Newest first. Each decision says what was decided, why, who decided and what it 
 
 Each question carries a recommendation and the default in force, so work doesn't wait on an answer. The owner overrides by saying so; no reply needed to keep the default. The default is never a scope cut.
 
-### Q-001 — Question
+### Q-001 — Custom domain now or later?
 
-Default in force: **what happens if nobody answers**.
+Default in force: **stay on `svgify-two.vercel.app`** until the conversion-path e2e passes and the SEO pages are indexed; then buy `svgify.app` and update canonical, sitemap and robots in one change.
 
-Options: A, or B.
+Options: buy and point `svgify.app` now, or keep the Vercel URL.
 
-Recommendation: and why.
+Recommendation: keep the Vercel URL for now. It does not block ranking (page architecture does, not the domain), and the domain purchase is an outward-facing cost that should follow a working, tested path. Tracked as SVG-14.
+
+### Q-002 — Post-60-day scope: batch, API or accounts?
+
+Default in force: **no** batch, API or accounts. Keep the single-file, no-account converter until there are 60 days of demand data.
+
+Options: add batch/API/accounts after 60 days, or keep the product single-file.
+
+Recommendation: keep it single-file unless users ask. `docs/PROXIMOS-PASSOS.md` already sets the test: if in 60 days nobody asks for batch or API, the answer is no. Revisit on 2027-02-03. Tracked as SVG-15.
+
+### Q-003 — Run the go-public verification now?
+
+Default in force: **yes**, run it before the next push. The repository is already public, so the risk is live.
+
+Options: run gitleaks over full history and the private-data search now, or defer.
+
+Recommendation: run it now. A leaked private e-mail or token in history is permanent once the repo is public, and removing it means rewriting history. Tracked as SVG-6.
+
+### Q-004 — Where does unit coverage apply?
+
+Default in force: **point coverage at real directories** (`src/`) and test pure logic; do not chase a project-wide number.
+
+Options: keep the current `src/core/**` include (which matches no file), or point it at `src/` and add tests.
+
+Recommendation: fix the include and add tests for the pure helpers. The current config enforces thresholds on a folder that does not exist, so it silently passes. Tracked as SVG-9.
+
+### Q-005 — Accessibility target
+
+Default in force: **WCAG 2.1 AA**, checked automatically with axe on the home page and every SEO page.
+
+Options: AA with automated checks, or manual-only review.
+
+Recommendation: AA with axe, because `@axe-core/playwright` is already a dependency and the pages are static. Tracked as SVG-8.
 
 ## Decisions
 
-### D-001 — Title (date)
+### D-005 — release-please, Conventional Commits, squash merge (2026-12-05)
 
-**Decision:** what was decided. Say "as relayed by (session)" when the owner did not say it directly in this conversation; a relayed decision stays in force until the owner objects, unless it changes scope. Scope changes wait for the owner's direct yes.
-**Why:** the reason.
-**Decided by:** the owner, or who, and how it reached this file.
-**Affects:** backlog items, docs, settings. Say "decided, not executed" until someone read the change back from the real system.
+**Decision:** versions and the changelog come from Conventional Commit PR titles through release-please; merge is squash-only.
+**Why:** one line per change on `main`, no hand-edited versions.
+**Decided by:** the maintainer, evidenced by the shipped setup (not a new decision).
+**Affects:** every PR; SVG-3.
+
+### D-004 — SEO pages as flat static HTML (2026-12-05)
+
+**Decision:** each SEO route is its own static `index.html` that mounts the shared converter through `mountConverter`; no SPA router.
+**Why:** static pages are indexable and keep the CSP simple.
+**Decided by:** the maintainer, evidenced by PR #3 and `src/converter.ts`.
+**Affects:** SVG-2, SVG-7, SVG-8.
+
+### D-003 — Host on Vercel at `svgify-two.vercel.app` (2026-12-05)
+
+**Decision:** deploy the static Vite build on Vercel; canonical, sitemap and robots point at `svgify-two.vercel.app` until a custom domain is bought.
+**Why:** static output, WASM served as `application/wasm` with immutable caching, CSP applied from `vercel.json`.
+**Decided by:** the maintainer, evidenced by `vercel.json`, `public/sitemap.xml` and the live deployment.
+**Affects:** SVG-5, SVG-14; Q-001.
+
+### D-002 — Browser-only, no backend (2026-12-04)
+
+**Decision:** v1 runs entirely in the browser: no upload, no account, no watermark, no server.
+**Why:** privacy is the product promise; the CSP keeps `connect-src 'self'`.
+**Decided by:** the maintainer, evidenced by `README.md`, `index.html` and `vercel.json`.
+**Affects:** SVG-1, SVG-5; Q-002.
+
+### D-001 — Trace with Inkvec WASM in a Web Worker (2026-12-04)
+
+**Decision:** use Inkvec (Apache-2.0), vendored as WASM, run in a Web Worker so tracing does not block the UI.
+**Why:** it fits geometric primitives, so a clean logo becomes dozens of editable nodes instead of thousands.
+**Decided by:** the maintainer, evidenced by commit `fccab01`, `src/vendor/inkvec/LICENSE` and `src/trace-worker.ts`.
+**Affects:** SVG-1, SVG-7.
