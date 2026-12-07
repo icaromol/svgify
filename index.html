@@ -35,11 +35,16 @@
         ]
       }
     </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div class="page">
+      <div id="site-top"></div>
+
       <header class="site-header">
-        <a class="brand" href="/">Svgify</a>
         <p class="tagline">
           PNG, JPG, WEBP, GIF, BMP and AVIF to clean, editable SVG. In your
           browser.
@@ -71,8 +76,9 @@
       </main>
 
       <footer class="site-footer">
-        Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no
-        account, no tracking.
+        <div id="site-footer-nav"></div>
+        <p class="footer-note">Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no
+        account, no tracking.</p>
       </footer>
     </div>
 

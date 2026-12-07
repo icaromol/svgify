@@ -1,73 +1,140 @@
-:root {
-  color-scheme: light dark;
-  --bg: #fafaf9;
-  --fg: #1c1917;
-  --muted: #57534e;
-  --line: #d6d3d1;
-  --panel: #ffffff;
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-fg: #ffffff;
-  --warning-bg: #fef3c7;
-  --warning-fg: #78350f;
-  --error: #b91c1c;
-  --checker: #ececec;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
-}
+@import "../brand/tokens.css";
+@import "./ui/theme.css";
+@import "./ui/landing.css";
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c0a09;
-    --fg: #f5f5f4;
-    --muted: #a8a29e;
-    --line: #292524;
-    --panel: #1c1917;
-    --accent: #60a5fa;
-    --accent-hover: #93c5fd;
-    --accent-fg: #0c0a09;
-    --warning-bg: #422006;
-    --warning-fg: #fde68a;
-    --error: #f87171;
-    --checker: #292524;
-  }
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-}
+/* Svgify page and converter. Every color, font and space below comes from the
+   brand kit tokens; nothing is hard-coded. */
 
 .page {
-  width: min(960px, 100% - 2rem);
-  margin: 0 auto;
-  padding: 2.5rem 0 4rem;
+  width: min(100% - 2 * var(--gutter), var(--page-max));
+  margin-inline: auto;
+  padding-bottom: var(--space-4);
 }
+
+/* ---------- Page header ---------- */
 
 .site-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1rem;
-  margin-bottom: 2rem;
-}
-
-.brand {
-  color: var(--fg);
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-decoration: none;
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4) var(--space-3);
 }
 
 .tagline {
   margin: 0;
-  color: var(--muted);
+  max-width: var(--measure);
+  color: var(--text-muted);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--hairline);
+  font-size: var(--step--1);
+}
+
+.site-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Running copy ---------- */
+
+main {
+  display: block;
+  padding-top: var(--space-5);
+}
+
+main h1 {
+  margin: 0 0 var(--space-4);
+  max-width: 20ch;
+  font-size: var(--step-3);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-5);
+  color: var(--text-muted);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+main section {
+  max-width: var(--measure);
+  margin-top: var(--space-6);
+}
+
+main h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--step-2);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+main p {
+  margin: 0 0 var(--space-3);
+  text-wrap: pretty;
+}
+
+main ol,
+main ul {
+  padding-left: 1.4em;
+}
+
+main li + li {
+  margin-top: var(--space-2);
+}
+
+main table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+main th,
+main td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--hairline);
+  text-align: start;
+  vertical-align: top;
+}
+
+main thead th {
+  border-bottom-color: var(--border-strong);
+}
+
+.formats-badge {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: var(--step--1);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Converter ---------- */
+
+#converter {
+  display: grid;
+  gap: var(--space-4);
 }
 
 .dropzone {
@@ -75,17 +142,25 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem;
-  min-height: 220px;
-  padding: 2rem;
-  border: 2px dashed var(--line);
+  gap: var(--space-1);
+  min-height: clamp(11rem, 8rem + 12vw, 15rem);
+  padding: var(--space-5);
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
-  background: var(--panel);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(45deg, var(--grid-tint) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--grid-tint) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--grid-tint) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--grid-tint) 75%);
+  background-position:
+    0 0,
+    0 12px,
+    12px -12px,
+    -12px 0;
+  background-size: 24px 24px;
   cursor: pointer;
   text-align: center;
-  transition:
-    border-color 120ms ease,
-    background-color 120ms ease;
 }
 
 .dropzone:hover,
@@ -95,28 +170,24 @@ body {
 
 .dropzone.is-over {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  background-color: color-mix(in srgb, var(--accent) 8%, var(--surface));
 }
 
 .dropzone-title {
-  font-size: 1.125rem;
+  font-size: var(--step-1);
   font-weight: 600;
 }
 
 .dropzone-hint,
 .privacy {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.privacy {
-  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: var(--step--1);
 }
 
 .status {
   min-height: 1.5rem;
-  margin: 1rem 0 0;
-  color: var(--muted);
+  margin: 0;
+  color: var(--text-muted);
 }
 
 .status:empty {
@@ -124,22 +195,27 @@ body {
 }
 
 .status[data-kind="error"] {
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .result {
-  margin-top: 1.5rem;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.result[hidden] {
+  display: none;
 }
 
 .previews {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-3);
 }
 
 .panel h2 {
-  margin: 0 0 0.5rem;
-  color: var(--muted);
+  margin: 0 0 var(--space-2);
+  color: var(--text-muted);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -149,11 +225,11 @@ body {
 .preview {
   display: grid;
   place-items: center;
-  min-height: 240px;
-  padding: 1rem;
-  border: 1px solid var(--line);
+  min-height: 15rem;
+  padding: var(--space-3);
+  border: 1px solid var(--hairline);
   border-radius: 10px;
-  background-color: var(--panel);
+  background-color: var(--surface);
   background-image:
     linear-gradient(45deg, var(--checker) 25%, transparent 25%),
     linear-gradient(-45deg, var(--checker) 25%, transparent 25%),
@@ -170,61 +246,52 @@ body {
 .preview img {
   display: block;
   max-width: 100%;
-  max-height: 360px;
+  max-height: 22.5rem;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1rem;
-  margin-top: 1rem;
+  gap: var(--space-2) var(--space-4);
 }
 
 .download {
   display: inline-block;
   padding: 0.6rem 1rem;
-  border-radius: 8px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
   background: var(--accent);
-  color: var(--accent-fg);
+  color: var(--accent-text);
   font-weight: 600;
   text-decoration: none;
 }
 
 .download:hover {
-  background: var(--accent-hover);
+  background: color-mix(in srgb, var(--accent) 88%, var(--text));
 }
 
 .details {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-size: var(--step--1);
 }
 
 .warning {
-  margin: 1rem 0 0;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  background: var(--warning-bg);
-  color: var(--warning-fg);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--notice-bg);
+  color: var(--notice-text);
 }
 
-.site-footer {
-  margin-top: 3rem;
-  color: var(--muted);
-  font-size: 0.8125rem;
+.footer-note {
+  margin: var(--space-3) 0 0;
+  color: var(--text-muted);
 }
 
-.site-footer a {
-  color: inherit;
-}
-
-.formats-badge {
-  margin: 0.75rem 0 1rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid currentColor;
-  border-radius: 0.5rem;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  letter-spacing: 0.02em;
+@media (min-width: 64rem) {
+  main h1 {
+    font-size: clamp(2.25rem, 1.6rem + 3vw, 4.5rem);
+  }
 }
