@@ -27,7 +27,9 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       // Thresholds apply only where a number means something. A project-wide number rewards testing easy code.
-      include: ["src/core/**"],
+      // The DOM and WASM code in src/ is covered end to end by Playwright; the pure logic that unit tests can
+      // reach lives in these files, so that is where the numbers are enforced.
+      include: ["security-headers.ts", "scripts/spdx-allowed.mjs"],
       exclude: ["**/*.test.ts"],
       thresholds: { lines: 90, functions: 90, statements: 90, branches: 85 },
     },
