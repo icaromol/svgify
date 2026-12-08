@@ -48,6 +48,13 @@ Recommendation: AA with axe, because `@axe-core/playwright` is already a depende
 
 ## Decisions
 
+### D-006 — Svgify mark: proposal A, black and white only (2026-12-07)
+
+**Decision:** the Svgify mark is proposal A in `brand/proposals/`: blocks of grey pixels that resolve into one clean vector stroke, drawn on the same grid language as Blur My Image. Black on light, white on dark, never colored.
+**Why:** it says what the product does (pixels become a vector) and reads as the sibling of Blur My Image without copying its logo.
+**Decided by:** the design agent (SVG-20), **pending the maintainer's approval**. Proposal B is kept for comparison. Swapping means re-running `brand/scripts/build-logos.mjs` with the other proposal.
+**Affects:** SVG-20 to SVG-30.
+
 ### D-005 — release-please, Conventional Commits, squash merge (2026-12-05)
 
 **Decision:** versions and the changelog come from Conventional Commit PR titles through release-please; merge is squash-only.

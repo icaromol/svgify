@@ -35,44 +35,44 @@
         ]
       }
     </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div class="page">
-      <header class="site-header">
-        <a class="brand" href="/">Svgify</a>
-        <p class="tagline">
-          PNG, JPG, WEBP, GIF, BMP and AVIF to clean, editable SVG. In your
-          browser.
-        </p>
-      </header>
-
-      <nav class="site-nav" aria-label="Guides">
-        <a href="/png-to-svg">PNG to SVG</a>
-        <a href="/vectorize-logo">Vectorize a logo</a>
-        <a href="/svg-converter">SVG converter</a>
-        <a href="/image-to-svg">Image to SVG</a>
-        <a href="/vs/pngtosvg">Svgify vs pngtosvg</a>
-        <a href="/converta-logo-pra-svg">Logo pra SVG (PT)</a>
-      </nav>
+      <div id="site-top"></div>
 
       <main>
-        <h1>Convert your image to SVG</h1>
-        <p class="formats-badge" lang="pt-BR">
-          <strong>CONVERTA SUA IMAGEM PRA SVG</strong><br />
-          ANY FORMAT / QUALQUER FORMATO: PNG, JPG, JPEG, WEBP, GIF, BMP e AVIF
-        </p>
-        <p class="lede">
-          Any format: PNG, JPG, WEBP, GIF, BMP or AVIF. Drop an image and get an
-          editable SVG. It is traced on your machine, so nothing is uploaded and
-          no account is needed.
-        </p>
+        <div class="hero-grid">
+          <header class="hero">
+            <h1>Convert your image to SVG</h1>
+            <p class="lede">
+              Any format: PNG, JPG, WEBP, GIF, BMP or AVIF. Drop an image and get
+              an editable SVG. It is traced on your machine, so nothing is
+              uploaded and no account is needed.
+            </p>
+            <p class="note">
+              PNG, JPG, WEBP, GIF, BMP and AVIF to clean, editable SVG. In your
+              browser.
+            </p>
+            <p class="formats-badge" lang="pt-BR">
+              <strong>CONVERTA SUA IMAGEM PRA SVG</strong><br />
+              ANY FORMAT / QUALQUER FORMATO: PNG, JPG, JPEG, WEBP, GIF, BMP e AVIF
+            </p>
+          </header>
 
-        <div id="converter"></div>
+          <div id="app">
+            <div id="converter"></div>
+          </div>
+        </div>
       </main>
 
       <footer class="site-footer">
-        Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no
-        account, no tracking.
+        <div id="site-footer-nav"></div>
+        <p class="footer-note">Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no
+        account, no tracking.</p>
       </footer>
     </div>
 

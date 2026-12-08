@@ -1,4 +1,5 @@
 import { cancelTrace, traceImage } from "./inkvec";
+import { type IconName, iconSvg } from "./ui/icons";
 
 const NODE_WARNING_THRESHOLD = 500;
 
@@ -18,6 +19,7 @@ const T = PT
       formats: "PNG, JPG, WEBP, GIF, BMP ou AVIF",
       drop: "Solte aqui o logo (PNG, JPG, WEBP, GIF, BMP ou AVIF)",
       hint: "ou clique para escolher o arquivo",
+      choose: "Escolher imagem",
       privacy: "A imagem nunca sai desta aba.",
       original: "Original",
       vector: "SVG",
@@ -40,6 +42,7 @@ const T = PT
       formats: "PNG, JPG, WEBP, GIF, BMP or AVIF",
       drop: "Drop a PNG, JPG, WEBP, GIF, BMP or AVIF image here",
       hint: "or click to choose a file",
+      choose: "Choose an image",
       privacy: "Your image never leaves this tab.",
       original: "Original",
       vector: "SVG",
@@ -62,14 +65,29 @@ const T = PT
 const FORMATS = T.formats;
 
 const MARKUP = `
-  <label class="dropzone" id="dropzone" for="file">
-    <input id="file" type="file" accept="${SUPPORTED_TYPES.join(",")}" hidden />
+  <button class="dropzone" id="dropzone" type="button">
+    <span class="drop-action">
+      <span class="drop-action-icon" data-icon="openImage" aria-hidden="true"></span>
+      <span>${T.choose}</span>
+    </span>
     <span class="dropzone-title">${T.drop}</span>
     <span class="dropzone-hint">${T.hint}</span>
     <span class="privacy">${T.privacy}</span>
-  </label>
+  </button>
+  <input
+    id="file"
+    type="file"
+    accept="${SUPPORTED_TYPES.join(",")}"
+    aria-label="${T.choose}"
+    class="visually-hidden"
+    tabindex="-1"
+  />
 
-  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <p class="status" id="status" role="status" aria-live="polite" hidden>
+    <span class="status-icon" id="status-icon" data-icon="load" aria-hidden="true" hidden></span>
+    <span class="status-text" id="status-text"></span>
+  </p>
+  <p class="visually-hidden" id="announce" aria-live="polite"></p>
 
   <section class="result" id="result" hidden>
     <div class="previews">
@@ -89,12 +107,16 @@ const MARKUP = `
 
     <div class="actions">
       <button class="download" id="download" type="button" disabled>
-        ${T.download}
+        <span class="download-icon" data-icon="download" aria-hidden="true"></span>
+        <span id="download-label">${T.download}</span>
       </button>
       <p class="details" id="details"></p>
     </div>
 
-    <p class="warning" id="complexity" role="alert" hidden></p>
+    <p class="warning" id="complexity" role="alert" hidden>
+      <span class="warning-icon" data-icon="warning" aria-hidden="true"></span>
+      <span id="complexity-text"></span>
+    </p>
   </section>
 `;
 
@@ -106,21 +128,30 @@ function formatBytes(bytes: number): string {
 export function mountConverter(root: HTMLElement): void {
   root.innerHTML = MARKUP;
 
+  for (const placeholder of root.querySelectorAll<HTMLElement>("[data-icon]")) {
+    placeholder.append(iconSvg(placeholder.dataset.icon as IconName));
+  }
+
   function element<T extends HTMLElement>(id: string): T {
     const found = root.querySelector<T>(`#${id}`);
     if (!found) throw new Error(`Missing element #${id}`);
     return found;
   }
 
-  const dropzone = element<HTMLLabelElement>("dropzone");
+  const dropzone = element<HTMLButtonElement>("dropzone");
   const input = element<HTMLInputElement>("file");
   const status = element<HTMLParagraphElement>("status");
+  const statusIcon = element<HTMLElement>("status-icon");
+  const statusText = element<HTMLElement>("status-text");
+  const announce = element<HTMLElement>("announce");
   const result = element<HTMLElement>("result");
   const original = element<HTMLImageElement>("original");
   const vector = element<HTMLImageElement>("vector");
   const download = element<HTMLButtonElement>("download");
+  const downloadLabel = element<HTMLElement>("download-label");
   const details = element<HTMLParagraphElement>("details");
   const warning = element<HTMLParagraphElement>("complexity");
+  const complexityText = element<HTMLElement>("complexity-text");
 
   let originalUrl: string | undefined;
   let vectorUrl: string | undefined;
@@ -131,15 +162,17 @@ export function mountConverter(root: HTMLElement): void {
     message: string,
     kind: "idle" | "busy" | "error" = "idle",
   ) {
-    status.textContent = message;
+    statusText.textContent = message;
     status.dataset.kind = kind;
+    statusIcon.hidden = kind !== "busy";
+    status.hidden = message === "";
   }
 
   function resetResult() {
     result.hidden = true;
     warning.hidden = true;
     download.disabled = true;
-    download.textContent = T.download;
+    downloadLabel.textContent = T.download;
     downloadName = "logo.svg";
     details.textContent = "";
     original.removeAttribute("src");
@@ -176,21 +209,23 @@ export function mountConverter(root: HTMLElement): void {
       const name = file.name.replace(/\.[^.]+$/, "") || "logo";
       downloadName = `${name}.svg`;
       download.disabled = false;
-      download.textContent = T.downloadNamed(downloadName);
+      downloadLabel.textContent = T.downloadNamed(downloadName);
 
-      details.textContent = T.details(
+      const meta = T.details(
         trace.nodes,
         formatBytes(blob.size),
         (trace.milliseconds / 1000).toFixed(1),
       );
+      details.textContent = meta;
 
       if (trace.nodes > NODE_WARNING_THRESHOLD) {
-        warning.textContent = T.heavy(trace.nodes);
+        complexityText.textContent = T.heavy(trace.nodes);
         warning.hidden = false;
       }
 
       result.hidden = false;
       setStatus("");
+      announce.textContent = `${T.altVector}: ${meta}`;
     } catch (error) {
       if (current !== run) return;
       const message = error instanceof Error ? error.message : String(error);
@@ -203,6 +238,8 @@ export function mountConverter(root: HTMLElement): void {
     if (!file) return;
     void convert(file);
   }
+
+  dropzone.addEventListener("click", () => input.click());
 
   download.addEventListener("click", () => {
     if (!vectorUrl) return;
@@ -219,10 +256,20 @@ export function mountConverter(root: HTMLElement): void {
   dropzone.addEventListener("dragleave", () => {
     dropzone.classList.remove("is-over");
   });
-  dropzone.addEventListener("drop", (event) => {
+  window.addEventListener("dragover", (event) => event.preventDefault());
+  window.addEventListener("drop", (event) => {
     event.preventDefault();
     dropzone.classList.remove("is-over");
     onFile(event.dataTransfer?.files[0]);
+  });
+  window.addEventListener("paste", (event) => {
+    const item = Array.from(event.clipboardData?.items ?? []).find((entry) =>
+      entry.type.startsWith("image/"),
+    );
+    const file = item?.getAsFile();
+    if (!file) return;
+    event.preventDefault();
+    onFile(file);
   });
   input.addEventListener("change", () => {
     onFile(input.files?.[0]);
