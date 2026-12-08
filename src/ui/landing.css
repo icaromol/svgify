@@ -187,6 +187,13 @@
   border-bottom-width: 1px;
 }
 
+/* The copy sections span the page; the measure is applied inside .section-head
+   and .prose. Overrides the legacy `main section` rule in style.css. */
+.copy > section {
+  max-width: none;
+  margin-top: 0;
+}
+
 .copy > section + section {
   margin-top: var(--space-7);
 }
@@ -224,6 +231,21 @@
 
 .hero .note {
   color: var(--text-muted);
+}
+
+/* ---------- Prose ---------- */
+
+.prose {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+}
+
+.use-steps {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.4em;
 }
 
 /* Section divider: four blocks of the mark's ramp, then a hairline. */
@@ -450,6 +472,28 @@
   color: var(--panel-muted);
 }
 
+.band-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.band .text {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--measure);
+}
+
+.band h2 {
+  font-size: var(--step-3);
+  letter-spacing: -0.03em;
+}
+
+.band p:last-child {
+  color: var(--panel-text);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
 .band a {
   color: var(--panel-accent);
 }
@@ -512,6 +556,16 @@
 
   #app {
     grid-column: 7 / -1;
+  }
+
+  .band-grid {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--space-5);
+    align-items: center;
+  }
+
+  .band .text {
+    grid-column: 1 / span 7;
   }
 
   .glance {
