@@ -93,8 +93,13 @@ The Svgify kit starts from the same tokens, fluid scale and component grammar as
 - **Components**: the header, theme select and language select follow the Blur's `ThemeSelect.vue` and `LanguageSelect.vue` in behavior, reimplemented in HTML and TypeScript because Svgify has no framework (D-004).
 - **Theme**: `public/theme-init.js` is copied from the Blur so both avoid the theme flash the same way, under the same CSP.
 
+## Status colors (deliberate exception)
+
+`--error-*` and `--notice-*` in `src/ui/theme.css` are the only colors outside the black, white, grey and blue kit. They are copied from the Blur editor so warnings read the same in both products, and they are used only for the node-count warning and conversion errors. The text/background pairs meet WCAG AA (axe passes on every page in both themes). They are not in `contrast.md`, which covers the kit palette only.
+
 ## Regenerating
 
+- After regenerating, copy `brand/favicon/*` and `brand/logos/logo-horizontal-black.svg` into `public/` (as `favicon.svg`, `favicon-32x32.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `logo-horizontal.svg`); the script does not touch `public/`.
 - `node brand/scripts/build-logos.mjs` rewrites every SVG in `logos/`, `favicon/` and `proposals/` and the favicon PNGs. The PNGs need Playwright's Chromium (`pnpm exec playwright install chromium`).
 - `node brand/scripts/contrast.mjs` rewrites `contrast.md`.
 

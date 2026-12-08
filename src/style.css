@@ -2,53 +2,14 @@
 @import "./ui/theme.css";
 @import "./ui/landing.css";
 
-/* Svgify page and converter. Every color, font and space below comes from the
-   brand kit tokens; nothing is hard-coded. */
+/* Svgify page and converter. Colors, fonts and spacing come from the brand kit
+   tokens. Known exceptions: a few px/rem values for radius and control sizes, and
+   the error/notice status colors in ui/theme.css (see brand/README.md). */
 
 .page {
   width: min(100% - 2 * var(--gutter), var(--page-max));
   margin-inline: auto;
   padding-bottom: var(--space-4);
-}
-
-/* ---------- Page header ---------- */
-
-.site-header {
-  display: grid;
-  gap: var(--space-2);
-  padding-block: var(--space-4) var(--space-3);
-}
-
-.tagline {
-  margin: 0;
-  max-width: var(--measure);
-  color: var(--text-muted);
-  font-size: var(--step-1);
-  line-height: 1.5;
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  padding-block: var(--space-3);
-  border-block: 1px solid var(--hairline);
-  font-size: var(--step--1);
-}
-
-.site-nav a {
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
-.site-nav a:hover {
-  color: var(--text);
-  text-decoration: underline;
-}
-
-.site-nav a[aria-current="page"] {
-  color: var(--text);
-  font-weight: 600;
 }
 
 /* ---------- Running copy ---------- */
