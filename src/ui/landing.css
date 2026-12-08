@@ -491,6 +491,43 @@
   color: var(--panel-accent);
 }
 
+/* ---------- Comparison ---------- */
+
+/* The Blur's effect figures, reused as two columns of labeled lines. */
+.effects {
+  display: grid;
+  gap: var(--space-6) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.effects figure {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.effects dl {
+  display: grid;
+  gap: var(--space-1) 0;
+  margin: var(--space-2) 0 0;
+}
+
+.effects dt {
+  color: var(--text-muted);
+  font-family: var(--font-ui-mono);
+  font-size: var(--step--1);
+}
+
+.effects dd {
+  margin: 0 0 var(--space-2);
+}
+
+.compare + .prose {
+  margin-top: var(--space-5);
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -531,6 +568,10 @@
   .ways li {
     grid-template-columns: calc(var(--block) * 9) minmax(0, 16rem) 1fr;
     align-items: start;
+  }
+
+  .compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
