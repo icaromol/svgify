@@ -241,6 +241,13 @@
   max-width: var(--measure);
 }
 
+.use-steps {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.4em;
+}
+
 /* Section divider: four blocks of the mark's ramp, then a hairline. */
 .copy > section.ruled::before {
   content: "";
@@ -479,6 +486,22 @@
 
 .band p {
   color: var(--panel-muted);
+}
+
+.band-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.band .text {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--measure);
+}
+
+.band h2 {
+  font-size: var(--step-3);
+  letter-spacing: -0.03em;
 }
 
 .band p:last-child {
