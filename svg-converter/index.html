@@ -18,86 +18,98 @@
     <div class="page">
       <div id="site-top"></div>
 
-      <header class="site-header">
-        <p class="tagline">
-          PNG, JPG, WEBP, GIF, BMP and AVIF to clean, editable SVG. In your
-          browser.
-        </p>
-      </header>
-
-      <nav class="site-nav" aria-label="Guides">
-        <a href="/png-to-svg">PNG to SVG</a>
-        <a href="/vectorize-logo">Vectorize a logo</a>
-        <a href="/svg-converter" aria-current="page">SVG converter</a>
-        <a href="/image-to-svg">Image to SVG</a>
-        <a href="/vs/pngtosvg">Svgify vs pngtosvg</a>
-        <a href="/converta-logo-pra-svg">Logo pra SVG (PT)</a>
-      </nav>
-
       <main>
-        <h1>SVG converter</h1>
-        <p class="lede">
-          Svgify converts PNG, JPG, WEBP, GIF, BMP and AVIF images into SVG by
-          tracing their shapes. The output is a vector file you can scale and
-          edit, not a bitmap wrapped in an SVG tag. Everything runs in the
-          browser, so the image stays on your computer.
-        </p>
+        <div class="hero-grid">
+          <header class="hero">
+            <h1>SVG converter</h1>
+            <p class="lede">
+              Svgify converts PNG, JPG, WEBP, GIF, BMP and AVIF images into SVG by
+              tracing their shapes. The output is a vector file you can scale and
+              edit, not a bitmap wrapped in an SVG tag. Everything runs in the
+              browser, so the image stays on your computer.
+            </p>
+            <p class="note">
+              PNG, JPG, WEBP, GIF, BMP and AVIF to clean, editable SVG. In your
+              browser.
+            </p>
+          </header>
 
-        <div id="converter"></div>
+          <div id="app">
+            <div id="converter"></div>
+          </div>
+        </div>
 
-        <section>
-          <h2>What this converter does</h2>
-          <p>
-            The page reads the pixels of your image, finds regions of color and
-            fits vector shapes to their edges. It writes those shapes as an SVG
-            and gives you a download. You see the node count and the file size
-            before saving, so you know whether the result is light enough to
-            edit.
-          </p>
-          <p>
-            Supported inputs are PNG, JPG, WEBP, GIF, BMP and AVIF. The file is
-            processed locally with WebAssembly and a web worker, so the tab does
-            not upload anything.
-          </p>
-        </section>
+        <div class="copy">
+          <section class="ruled" aria-labelledby="what-it-does">
+            <div class="section-head">
+              <h2 id="what-it-does">What this converter does</h2>
+            </div>
+            <div class="prose">
+              <p>
+                The page reads the pixels of your image, finds regions of color
+                and fits vector shapes to their edges. It writes those shapes as
+                an SVG and gives you a download. You see the node count and the
+                file size before saving, so you know whether the result is light
+                enough to edit.
+              </p>
+              <p>
+                Supported inputs are PNG, JPG, WEBP, GIF, BMP and AVIF. The file
+                is processed locally with WebAssembly and a web worker, so the
+                tab does not upload anything.
+              </p>
+            </div>
+          </section>
 
-        <section>
-          <h2>SVG converter or vectorizer?</h2>
-          <p>
-            The two words describe the same job here. A converter takes a bitmap
-            and produces a vector approximation. A vectorizer does the same work
-            but usually lets you tune the trace. Svgify picks sensible settings
-            so you can convert in one step, and it reports when the result has
-            too many nodes to edit comfortably.
-          </p>
-        </section>
+          <section class="ruled" aria-labelledby="converter-or-vectorizer">
+            <div class="section-head">
+              <h2 id="converter-or-vectorizer">SVG converter or vectorizer?</h2>
+            </div>
+            <div class="prose">
+              <p>
+                The two words describe the same job here. A converter takes a
+                bitmap and produces a vector approximation. A vectorizer does the
+                same work but usually lets you tune the trace. Svgify picks
+                sensible settings so you can convert in one step, and it reports
+                when the result has too many nodes to edit comfortably.
+              </p>
+            </div>
+          </section>
 
-        <section>
-          <h2>What the output is not</h2>
-          <p>
-            A traced SVG is not a perfect reconstruction of the original. Curves
-            are approximated, thin details can disappear and colors can shift
-            slightly. If you have the original vector file, use it. Tracing is
-            for the case where only a bitmap exists.
-          </p>
-          <p>
-            Photographs do not convert well. They contain thousands of colors
-            and soft transitions, so the SVG becomes large and does not gain the
-            editing benefits of a vector file.
-          </p>
-        </section>
+          <section class="band" aria-labelledby="what-output-is-not">
+            <div class="band-grid">
+              <div class="text">
+                <h2 id="what-output-is-not">What the output is not</h2>
+                <p>
+                  A traced SVG is not a perfect reconstruction of the original.
+                  Curves are approximated, thin details can disappear and colors
+                  can shift slightly. If you have the original vector file, use
+                  it. Tracing is for the case where only a bitmap exists.
+                </p>
+                <p>
+                  Photographs do not convert well. They contain thousands of
+                  colors and soft transitions, so the SVG becomes large and does
+                  not gain the editing benefits of a vector file.
+                </p>
+              </div>
+            </div>
+          </section>
 
-        <section>
-          <h2>Related pages</h2>
-          <p>
-            <a href="/png-to-svg">PNG to SVG</a> explains the most common
-            conversion. <a href="/vectorize-logo">Vectorize a logo</a> covers
-            logo-specific advice. <a href="/image-to-svg">Image to SVG</a> covers
-            the general process. Read
-            <a href="/vs/pngtosvg">Svgify vs pngtosvg</a> if you are choosing a
-            tool.
-          </p>
-        </section>
+          <section class="ruled" aria-labelledby="related-pages">
+            <div class="section-head">
+              <h2 id="related-pages">Related pages</h2>
+            </div>
+            <div class="prose">
+              <p>
+                <a href="/png-to-svg">PNG to SVG</a> explains the most common
+                conversion. <a href="/vectorize-logo">Vectorize a logo</a> covers
+                logo-specific advice. <a href="/image-to-svg">Image to SVG</a>
+                covers the general process. Read
+                <a href="/vs/pngtosvg">Svgify vs pngtosvg</a> if you are choosing
+                a tool.
+              </p>
+            </div>
+          </section>
+        </div>
       </main>
 
       <footer class="site-footer">
