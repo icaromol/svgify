@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/icaromol/svgify/compare/v1.1.0...v1.2.0) (2026-12-08)
+
+
+### Features
+
+* **design:** apply the Blur My Image pixel black and white design to all pages and the converter ([#10](https://github.com/icaromol/svgify/issues/10)) ([4848d94](https://github.com/icaromol/svgify/commit/4848d944cf9ec00d7bc1cb96359ddc015c5525b5))
+
 ## [1.1.0](https://github.com/icaromol/svgify/compare/v1.0.0...v1.1.0) (2026-12-07)
 
 
