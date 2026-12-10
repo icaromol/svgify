@@ -5,7 +5,7 @@ import {
   PROD_ALLOWED,
   violations,
   // @ts-expect-error plain .mjs, without type declarations
-} from "./scripts/spdx-allowed.mjs";
+} from "../scripts/spdx-allowed.mjs";
 
 const allowed = new Set(["MIT", "Apache-2.0", "ISC"]);
 const accepts = (expression: string) => isAllowed(expression, allowed);
