@@ -25,6 +25,8 @@ const T = PT
       vector: "SVG",
       download: "Baixar SVG",
       downloadNamed: (n: string) => `Baixar ${n}`,
+      downloadDxf: "Baixar DXF",
+      dxfFailed: (m: string) => `Não consegui gerar o DXF (${m}).`,
       reading: "Lendo a imagem…",
       tracing: "Vetorizando…",
       unsupported: (f: string) =>
@@ -48,6 +50,8 @@ const T = PT
       vector: "SVG",
       download: "Download SVG",
       downloadNamed: (n: string) => `Download ${n}`,
+      downloadDxf: "Download DXF",
+      dxfFailed: (m: string) => `Could not create the DXF (${m}).`,
       reading: "Reading image…",
       tracing: "Vectorizing…",
       unsupported: (f: string) =>
@@ -110,6 +114,10 @@ const MARKUP = `
         <span class="download-icon" data-icon="download" aria-hidden="true"></span>
         <span id="download-label">${T.download}</span>
       </button>
+      <button class="download download-secondary" id="download-dxf" type="button" disabled>
+        <span class="download-icon" data-icon="download" aria-hidden="true"></span>
+        <span id="download-dxf-label">${T.downloadDxf}</span>
+      </button>
       <p class="details" id="details"></p>
     </div>
 
@@ -149,13 +157,17 @@ export function mountConverter(root: HTMLElement): void {
   const vector = element<HTMLImageElement>("vector");
   const download = element<HTMLButtonElement>("download");
   const downloadLabel = element<HTMLElement>("download-label");
+  const downloadDxf = element<HTMLButtonElement>("download-dxf");
+  const downloadDxfLabel = element<HTMLElement>("download-dxf-label");
   const details = element<HTMLParagraphElement>("details");
   const warning = element<HTMLParagraphElement>("complexity");
   const complexityText = element<HTMLElement>("complexity-text");
 
   let originalUrl: string | undefined;
   let vectorUrl: string | undefined;
+  let vectorSvg: string | undefined;
   let downloadName = "logo.svg";
+  let baseName = "logo";
   let run = 0;
 
   function setStatus(
@@ -174,6 +186,10 @@ export function mountConverter(root: HTMLElement): void {
     download.disabled = true;
     downloadLabel.textContent = T.download;
     downloadName = "logo.svg";
+    baseName = "logo";
+    vectorSvg = undefined;
+    downloadDxf.disabled = true;
+    downloadDxfLabel.textContent = T.downloadDxf;
     details.textContent = "";
     original.removeAttribute("src");
     vector.removeAttribute("src");
@@ -207,9 +223,13 @@ export function mountConverter(root: HTMLElement): void {
       vector.src = vectorUrl;
 
       const name = file.name.replace(/\.[^.]+$/, "") || "logo";
+      baseName = name;
+      vectorSvg = trace.svg;
       downloadName = `${name}.svg`;
       download.disabled = false;
       downloadLabel.textContent = T.downloadNamed(downloadName);
+      downloadDxf.disabled = false;
+      downloadDxfLabel.textContent = T.downloadNamed(`${name}.dxf`);
 
       const meta = T.details(
         trace.nodes,
@@ -241,12 +261,34 @@ export function mountConverter(root: HTMLElement): void {
 
   dropzone.addEventListener("click", () => input.click());
 
+  function save(url: string, name: string) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    link.click();
+  }
+
   download.addEventListener("click", () => {
     if (!vectorUrl) return;
-    const link = document.createElement("a");
-    link.href = vectorUrl;
-    link.download = downloadName;
-    link.click();
+    save(vectorUrl, downloadName);
+  });
+
+  downloadDxf.addEventListener("click", async () => {
+    const svg = vectorSvg;
+    if (!svg) return;
+    const name = `${baseName}.dxf`;
+    try {
+      const { svgToDxf } = await import("./svg-to-dxf");
+      if (svg !== vectorSvg) return;
+      const url = URL.createObjectURL(
+        new Blob([svgToDxf(svg)], { type: "application/dxf" }),
+      );
+      save(url, name);
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      setStatus(T.dxfFailed(message), "error");
+    }
   });
 
   dropzone.addEventListener("dragover", (event) => {

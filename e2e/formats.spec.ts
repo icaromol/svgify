@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 
@@ -48,4 +49,34 @@ test("rejects an unsupported file with a clear message", async ({ page }) => {
   await expect(page.locator("#status")).toContainText(
     "PNG, JPG, WEBP, GIF, BMP or AVIF",
   );
+});
+
+test("downloads the result as a DXF without uploading it", async ({
+  page,
+}, testInfo) => {
+  const uploads: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() !== "GET") {
+      uploads.push(`${request.method()} ${request.url()}`);
+    }
+  });
+
+  await page.goto("/");
+  await page.setInputFiles("#file", fixture("sample.png"));
+  await expect(page.locator("#download-dxf")).toBeEnabled();
+  await expect(page.locator("#download-dxf")).toContainText("sample.dxf");
+
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator("#download-dxf").click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("sample.dxf");
+
+  const path = testInfo.outputPath("sample.dxf");
+  await download.saveAs(path);
+  const dxf = await readFile(path, "utf8");
+  expect(dxf.startsWith("0\nSECTION\n2\nHEADER\n")).toBe(true);
+  expect(dxf).toContain("\nPOLYLINE\n");
+  expect(dxf.trimEnd().endsWith("0\nEOF")).toBe(true);
+  expect(uploads).toEqual([]);
 });

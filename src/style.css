@@ -302,6 +302,15 @@ main thead th {
   background: color-mix(in srgb, var(--accent) 88%, var(--text));
 }
 
+.download-secondary {
+  background: transparent;
+  color: var(--text);
+}
+
+.download-secondary:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
 .details {
   margin: 0;
   color: var(--text-muted);
