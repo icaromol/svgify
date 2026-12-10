@@ -1,6 +1,6 @@
 // Fails when the production build contains analytics or tracking code.
 // For projects that promise no analytics or tracking: this keeps a dependency from breaking the promise silently. Delete it if the project has no such promise.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const DIST = "dist";
@@ -71,3 +71,18 @@ if (hits.length > 0) {
   process.exit(1);
 }
 console.log(`Dist check passed: ${scanned} files, no analytics references.`);
+
+// Vite emits nested inputs at pages/<name>/index.html, so a rewrite pointing at
+// a path that does not exist only breaks in production, not in the build.
+const rewrites = JSON.parse(readFileSync("vercel.json", "utf8")).rewrites ?? [];
+const broken = rewrites
+  .map((rewrite) => rewrite.destination)
+  .filter((destination) => !existsSync(join(DIST, destination)));
+
+if (broken.length > 0) {
+  console.error(
+    `vercel.json rewrites point at files missing from ${DIST}/:\n${broken.join("\n")}`,
+  );
+  process.exit(1);
+}
+console.log(`Dist check passed: ${rewrites.length} rewrite targets exist.`);
