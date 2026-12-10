@@ -44,5 +44,8 @@
       "path": "dist/assets/*.js",
       "limit": "200 kB"
     }
-  ]
+  ],
+  "dependencies": {
+    "svgpath": "2.6.0"
+  }
 }
