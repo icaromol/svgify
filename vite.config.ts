@@ -12,12 +12,12 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: page("index.html"),
-        "png-to-svg": page("png-to-svg/index.html"),
-        "vectorize-logo": page("vectorize-logo/index.html"),
-        "svg-converter": page("svg-converter/index.html"),
-        "image-to-svg": page("image-to-svg/index.html"),
-        "vs-pngtosvg": page("vs/pngtosvg/index.html"),
-        "converta-logo-pra-svg": page("converta-logo-pra-svg/index.html"),
+        "png-to-svg": page("pages/png-to-svg/index.html"),
+        "vectorize-logo": page("pages/vectorize-logo/index.html"),
+        "svg-converter": page("pages/svg-converter/index.html"),
+        "image-to-svg": page("pages/image-to-svg/index.html"),
+        "vs-pngtosvg": page("pages/vs/pngtosvg/index.html"),
+        "converta-logo-pra-svg": page("pages/converta-logo-pra-svg/index.html"),
       },
     },
   },
