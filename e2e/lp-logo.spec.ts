@@ -7,7 +7,7 @@ test("PT-BR logo landing converts a PNG in the browser", async ({ page }) => {
     if (/^https?:/.test(r.url()) && !r.url().startsWith("http://localhost"))
       requests.push(r.url());
   });
-  await page.goto("/converta-logo-pra-svg/");
+  await page.goto("/pages/converta-logo-pra-svg/");
   await expect(page.locator("h1")).toHaveText("CONVERTA SEU LOGO PRA SVG");
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   await page
