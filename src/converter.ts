@@ -33,8 +33,8 @@ const T = PT
         `Não consegui abrir essa imagem (${m}). Escolha um arquivo ${f} que o seu navegador consiga ler.`,
       heavy: (n: number) =>
         `Esse resultado tem ${n} nós, então pode ser difícil de editar. Tente um logo mais simples ou uma imagem de origem mais limpa.`,
-      details: (n: number, size: string, s: string) =>
-        `${n} nós · ${size} · ${s} s`,
+      details: (n: number, origSize: string, size: string, s: string) =>
+        `${n} nós · ${origSize} → ${size} · ${s} s`,
       alt: "Original",
       altVector: "SVG vetorizado",
     }
@@ -56,8 +56,8 @@ const T = PT
         `Could not read this image (${m}). Choose a ${f} file your browser can decode.`,
       heavy: (n: number) =>
         `This result has ${n} nodes, so it may be hard to edit. Try a simpler logo or a cleaner source image.`,
-      details: (n: number, size: string, s: string) =>
-        `${n} nodes · ${size} · ${s} s`,
+      details: (n: number, origSize: string, size: string, s: string) =>
+        `${n} nodes · ${origSize} → ${size} · ${s} s`,
       alt: "Original",
       altVector: "Vectorized SVG",
     };
@@ -213,6 +213,7 @@ export function mountConverter(root: HTMLElement): void {
 
       const meta = T.details(
         trace.nodes,
+        formatBytes(file.size),
         formatBytes(blob.size),
         (trace.milliseconds / 1000).toFixed(1),
       );
