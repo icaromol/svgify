@@ -19,3 +19,19 @@ describe("page CSP", () => {
     }
   });
 });
+
+describe("vercel.json sync", () => {
+  it("vercel.json catch-all block contains every header from pageHeaders", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { fileURLToPath } = await import("node:url");
+    const root = fileURLToPath(new URL("../", import.meta.url));
+    const vercel = JSON.parse(readFileSync(`${root}vercel.json`, "utf8")) as {
+      headers: Array<{ source: string; headers: Array<{ key: string; value: string }> }>;
+    };
+    const catchAll = vercel.headers.find((b) => b.source === "/(.*)")?.headers ?? [];
+    const vercelKeys = new Set(catchAll.map((h) => h.key));
+    for (const key of Object.keys(pageHeaders)) {
+      expect(vercelKeys, `Missing in vercel.json: ${key}`).toContain(key);
+    }
+  });
+});
