@@ -16,8 +16,13 @@ results = {"logo": "result-logo", "scene": "result-pixel-art", "hard": "result-h
 for src, dst in cases.items():
     Image.open(ART / f"case-{src}.png").save(PUBLIC / f"{dst}.webp", quality=90, method=6)
 
-for src, dst in results.items():
-    img = Image.open(ART / f"{src}-result.png").convert("RGB")
+for src, dst, suffix in [(s, d, "") for s, d in results.items()] + [
+    (s, f"{d}-pt", "-pt") for s, d in results.items()
+]:
+    path = ART / f"{src}-result{suffix}.png"
+    if not path.exists():
+        continue
+    img = Image.open(path).convert("RGB")
     width = 960
     img = img.resize((width, round(img.height * width / img.width)), Image.LANCZOS)
     img.save(PUBLIC / f"{dst}.webp", quality=88, method=6)

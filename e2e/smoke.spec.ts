@@ -60,3 +60,17 @@ test("the use cases link to real pages and their images load", async ({
     expect(width).toBeGreaterThan(0);
   }
 });
+
+test("the MCP card says it is in development and links the spec", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const card = page.locator(".ways li", {
+    hasText: "An MCP server for agents",
+  });
+  await expect(card).toContainText("not published yet");
+  await expect(card).toContainText("cover the web app only");
+  await expect(
+    card.getByRole("link", { name: "Read the MCP spec" }),
+  ).toHaveAttribute("href", /docs\/product\/specs\/mcp-for-agents\.md$/);
+});

@@ -7,6 +7,9 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
 const base = process.env.BASE ?? "http://localhost:4173";
+// A page in another language gives result screenshots in that language:
+// BASE=http://localhost:4173/pages/converta-logo-pra-svg/ SUFFIX=-pt
+const suffix = process.env.SUFFIX ?? "";
 const dir = new URL("../art/", import.meta.url).pathname;
 mkdirSync(`${dir}out`, { recursive: true });
 
@@ -25,7 +28,7 @@ for (const file of readdirSync(`${dir}src`)
   await page.setInputFiles("#file", `${dir}src/${file}`);
   await page
     .locator("#details")
-    .filter({ hasText: "nodes" })
+    .filter({ hasText: /nodes|nós/ })
     .waitFor({ timeout: 180000 });
   const details = ((await page.locator("#details").textContent()) ?? "").trim();
   const warning = await page.locator("#complexity").isVisible();
@@ -37,12 +40,12 @@ for (const file of readdirSync(`${dir}src`)
   writeFileSync(`${dir}out/${name}.svg`, svg);
   await page
     .locator("#result")
-    .screenshot({ path: `${dir}out/${name}-result.png` });
+    .screenshot({ path: `${dir}out/${name}-result${suffix}.png` });
   measures[name] = { details, warning, svgBytes: svg.length };
   console.log(name, JSON.stringify(measures[name]));
 }
 writeFileSync(
-  `${dir}out/measures.json`,
+  `${dir}out/measures${suffix}.json`,
   `${JSON.stringify(measures, null, 2)}\n`,
 );
 
