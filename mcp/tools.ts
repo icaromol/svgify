@@ -52,7 +52,8 @@ export const TRACE_TOOL = {
   },
   annotations: {
     readOnlyHint: false,
-    destructiveHint: false,
+    // overwrite: true replaces an existing file, so the tool can destroy content.
+    destructiveHint: true,
     idempotentHint: true,
     openWorldHint: false,
   },
@@ -157,7 +158,20 @@ export async function traceFile(args: unknown): Promise<ToolResult> {
   }
 
   const svgBytes = Buffer.byteLength(svg);
-  await writeFile(target, svg);
+  try {
+    // "wx" fails with EEXIST if the file appeared after the check above.
+    await writeFile(target, svg, {
+      flag: input.overwrite === true ? "w" : "wx",
+    });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "EEXIST") {
+      return fail(
+        `"${target}" already exists. Pass overwrite: true or choose another output_path.`,
+      );
+    }
+    const reason = error instanceof Error ? error.message : String(error);
+    return fail(`Could not write "${target}" (${reason}).`);
+  }
 
   const summary = {
     output_path: target,

@@ -4,13 +4,14 @@
 // Then: python3 brand/art/to-webp.py writes the webp files into public/.
 
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 
 const base = process.env.BASE ?? "http://localhost:4173";
 // A page in another language gives result screenshots in that language:
 // BASE=http://localhost:4173/pages/converta-logo-pra-svg/ SUFFIX=-pt
 const suffix = process.env.SUFFIX ?? "";
-const dir = new URL("../art/", import.meta.url).pathname;
+const dir = fileURLToPath(new URL("../art/", import.meta.url));
 mkdirSync(`${dir}out`, { recursive: true });
 
 const browser = await chromium.launch();

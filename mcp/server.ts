@@ -25,7 +25,22 @@ lines.on("line", (line) => {
       });
       return;
     }
-    const reply = await handleMessage(message);
-    if (reply) send(reply);
+    try {
+      const reply = await handleMessage(message);
+      if (reply) send(reply);
+    } catch (error) {
+      // One failed request must not stop the queue or go unanswered.
+      const id = (message as { id?: string | number } | null)?.id;
+      if (id !== undefined) {
+        send({
+          jsonrpc: "2.0",
+          id,
+          error: {
+            code: -32603,
+            message: error instanceof Error ? error.message : "Internal error",
+          },
+        });
+      }
+    }
   });
 });

@@ -149,6 +149,15 @@ describe("svgify_trace", () => {
     expect(await text({ path: bad })).toContain("Could not trace");
   });
 
+  it("turns a failed write into a tool error", async () => {
+    const result = await traceFile({
+      path: fixture("sample.png"),
+      output_path: join(dir, "no-such-folder", "out.svg"),
+    });
+    expect(result.isError).toBe(true);
+    expect(result.content[0]?.text).toContain("Could not write");
+  });
+
   it("answers over tools/call with the summary first", async () => {
     const reply = await call({
       path: fixture("sample.png"),
