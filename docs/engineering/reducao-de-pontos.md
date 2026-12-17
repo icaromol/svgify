@@ -447,7 +447,7 @@ Ordem: ganho esperado sobre custo, com o risco de fidelidade pesando contra. Sta
 | # | hipótese | impacto esperado em nós | esforço | risco de fidelidade | como testar | evidência hoje |
 |---|---|---|---|---|---|---|
 | 1 | `svgmin` com tolerância de 0,5 px depois do traço | −37% na soma dos 11 logos (9.761 → 6.125) | baixo: uma chamada no worker, já no WASM | baixo a médio: desvio limitado a 0,5 px por contrato; arcos podem virar mais nós no editor | ΔE00 com render antes e depois, corpus inteiro, mais abrir 5 arquivos num editor | **parcial**: nós medidos (`svgmin-nos.csv`); fidelidade só por resíduo |
-| 2 | Entregar os bytes do arquivo ao motor em vez dos pixels do canvas | grande em JPEG com textura (Starbucks 4604 → 1729 no Node); zero em PNG | baixo a médio: o worker recebe o arquivo; AVIF continua precisando do canvas | desconhecido: muda o raster que o motor vê | medir no navegador as duas rotas nos 16 JPEG/WebP do corpus, nós e ΔE00 | **parcial**: medido só no Node (`rota-de-entrada.csv`); app não medido |
+| 2 | Entregar os bytes do arquivo ao motor em vez dos pixels do canvas | grande em JPEG com textura (Starbucks 4604 → 1729 no Node); zero em PNG | baixo a médio: o worker recebe o arquivo; AVIF continua precisando do canvas | desconhecido: muda o raster que o motor vê | medir no navegador as duas rotas nos 16 JPEG/WebP do corpus (um deles é cópia idêntica de outro), nós e ΔE00 | **parcial**: medido só no Node (`rota-de-entrada.csv`); app não medido |
 | 3 | Escolher o modo por imagem: traçar `fast` e `quality`, ficar com o de menos nós | −36% na soma do corpus (16.395 → 10.512), só em 4 logos | baixo: `fast` custa dezenas de ms | médio: ΔE do `fast` nunca foi medido | ΔE00 dos dois modos nos 4 logos em que `fast` ganha | **parcial**: nós medidos (`nos-por-logo.csv`); fidelidade não |
 | 4 | `fast` + `svgmin` 0,5 px para imagem com textura | Starbucks 1729 → 277, morgan 1950 → 365 | baixo, depende de 1 e 3 | médio | mesmo teste de 1 e 3 combinados | **parcial**: nós medidos (`svgmin-nos.csv`) |
 | 5 | Denoiser do Inkvec antes do traço (`auto`, limiar 0,5) | maior em JPEG ruim; tamanho do ganho desconhecido | alto: ONNX Runtime Web, pesos externos, CSP | médio: pode apagar detalhe pequeno | precisa de rede para baixar os pesos; rodar `auto` nos JPEG do corpus | **hipótese**: só o resíduo acima de 0,5 está medido (`opcoes-inkvec.csv`) |
@@ -485,7 +485,7 @@ nós no Starbucks em vez de 1729, toda conta feita sobre `nos-por-logo.csv` est�
 
 - Comando: Playwright abrindo o app e lendo o número que ele mostra para cada arquivo, contra uma
   página de teste que passa os bytes a `trace()` com `max_dim: 1024`. Mesma régua de ΔE00 do item 1.
-- Logos: os 14 JPEG e os 2 WebP do corpus, mais 2 PNG como controle.
+- Logos: os 13 JPEG e os 3 WebP do corpus (dois WebP são o mesmo arquivo, e um deles tem extensão `.jpg`), mais 2 PNG como controle.
 - Aceite: a rota de bytes dá menos nós em pelo menos metade dos JPEG, sem ΔE00 pior.
 - Parar: se no navegador as duas rotas derem o mesmo número, a diferença era do Node e o item morre.
 
