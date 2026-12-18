@@ -13,7 +13,7 @@ Regra deste plano: com tão pouco tráfego só dá para ver direção. Nada de d
 
 | | Urgente | Não urgente |
 | --- | --- | --- |
-| **Importante** | **Faça agora (esta semana)**<br>1. Verificar o Search Console e enviar o sitemap<br>2. Posts pt-BR linkam `/converta-logo-pra-svg`<br>3. `hreflang` no par EN/PT<br>4. Título e H1 com "vetorizar logo" | **Agende (próximas 2 a 4 semanas)**<br>5. Duas páginas PT novas<br>6. Eventos de conversão e filtro das suas visitas<br>7. Leitura do Search Console<br>8. Keyword Planner em espanhol<br>9. Corrigir `audience.md`<br>10. Comparar com Inkscape<br>11. Comprar o `svgify.app` (condicional) |
+| **Importante** | **Faça agora (esta semana)**<br>1. Verificar o Search Console e enviar o sitemap<br>2. Posts pt-BR linkam `/converta-logo-pra-svg`<br>3. `hreflang` no par EN/PT<br>4. Título e H1 com "vetorizar logo" | **Agende (próximas 2 a 4 semanas)**<br>5. Duas páginas PT novas<br>6. ~~Eventos de conversão~~ (não cabe no plano grátis da Vercel, ver a tabela)<br>7. Leitura do Search Console<br>8. Keyword Planner em espanhol<br>9. Corrigir `audience.md`<br>10. Comparar com Inkscape<br>11. Comprar o `svgify.app` (condicional) |
 | **Não importante** | **Delegue ou faça em 2 minutos**<br>_nada por ora_ | **Elimine**<br>14. Olhar o painel todo dia<br>15. Páginas de `svg to png`, `photo to svg`, `gerador de logo`, Cricut, mais `/vs/`<br>16. Alemão e francês<br>17. UTM e pixel |
 
 ## Passo a passo, por prioridade
@@ -32,7 +32,7 @@ Regra deste plano: com tão pouco tráfego só dá para ver direção. Nada de d
 | # | O que | Esforço | Depende de | Quando |
 | --- | --- | --- | --- | --- |
 | 5 | Duas páginas PT: `/converter-png-para-svg` (par de `/png-to-svg`) e `/transformar-imagem-em-svg` (par de `/image-to-svg`). É o maior buraco medido: ~5 mil buscas/mês no Brasil cada, competição baixa, zero cobertura | baixo a médio. O Ícaro revisa o texto | 1 (para medir) | semana que vem |
-| 6 | Três eventos no painel (carregou, converteu, baixou), só contagem. Filtrar as visitas do Ícaro. Conferir se o plano da Vercel inclui eventos | baixo | — | com o 5 |
+| 6 | ~~Três eventos no painel (carregou, converteu, baixou)~~ **Adiado.** O plano grátis da Vercel (Hobby) não inclui eventos customizados: só conta visualizações de página (50.000 por mês, janela de 1 mês). Como a página não muda de URL ao converter ou baixar, o painel não distingue quem converteu de quem só olhou. Pagar o Pro (US$ 20 por mês) ou criar um contador próprio (exigiria um backend, contra a D-002) só vale quando o Search Console mostrar impressões. Até lá, o que decide é o Search Console. **O filtro das visitas do Ícaro continua valendo e é grátis:** o `inject()` aceita `beforeSend`, que descarta o evento no navegador, e a Vercel documenta o uso de uma chave no `localStorage` (por exemplo `va-disable`) para a pessoa se excluir. É uma mudança pequena em `src/main.ts`, a fazer num PR próprio | — | — | — |
 | 7 | Primeira leitura do Search Console: indexação, impressões por consulta e por página | 30 min | 1 | 2 semanas depois do 1 |
 | 8 | Keyword Planner em geo de língua espanhola, com as mesmas sementes de 02/12. Só então decidir página em espanhol | uma tarde | — | depois da 7 |
 | 9 | Corrigir `docs/marketing/audience.md`: o Vector Magic tem versão em português (`pt.vectormagic.com`) e o volume de busca da família imagem para SVG precisa ser reconciliado com o Planner | baixo | — | quando sobrar tempo |
@@ -49,7 +49,7 @@ Regra deste plano: com tão pouco tráfego só dá para ver direção. Nada de d
 ## Como saber se funcionou
 
 - Não comparar páginas com menos de ~100 impressões no Search Console ou ~100 views no painel.
-- Não comparar taxa de conversão com menos de ~30 conversões.
+- Não comparar taxa de conversão com menos de ~30 conversões. Hoje não há como contá-las no plano grátis (item 6).
 - Esperar 8 semanas depois de a página nova estar indexada.
 - Primeiro sinal bom: impressão em consulta em português na página PT nova.
 - Revisão de canais e de SEO: 2027-03-01 (já marcada em `docs/marketing/channels.md`).
