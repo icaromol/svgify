@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/icaromol/svgify/compare/v1.5.0...v1.6.0) (2026-12-19)
+
+
+### Features
+
+* let the maintainer keep their own visits out of the page-view count ([#48](https://github.com/icaromol/svgify/issues/48)) ([50fe993](https://github.com/icaromol/svgify/commit/50fe99368236d30203f64661d80283dfaf183c0c))
+
+
+### Bug Fixes
+
+* strip the maintainer's home path from the vendored Inkvec WASM ([#47](https://github.com/icaromol/svgify/issues/47)) ([1b8fe3e](https://github.com/icaromol/svgify/commit/1b8fe3e3e97462c63c60dd567c685e8dea03b6f5))
+
 ## [1.5.0](https://github.com/icaromol/svgify/compare/v1.4.0...v1.5.0) (2026-12-18)
 
 
