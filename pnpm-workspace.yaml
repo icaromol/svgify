@@ -10,3 +10,7 @@ blockExoticSubdeps: true
 # pnpm 12 fails the install when a dependency has a build script nobody reviewed. List it here
 # with true (allow) or false (deny) after reading what the script does. Empty means none run.
 allowBuilds: {}
+
+packages:
+  - .
+  - astro
