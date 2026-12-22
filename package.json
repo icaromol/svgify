@@ -20,7 +20,8 @@
     "preview": "vite preview",
     "size": "size-limit",
     "prepare": "husky",
-    "check:astro": "pnpm --filter svgify-astro check"
+    "check:astro": "pnpm --filter svgify-astro check",
+    "check:inline": "node scripts/check-inline.selftest.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
