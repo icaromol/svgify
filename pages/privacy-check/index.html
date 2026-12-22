@@ -69,6 +69,39 @@
             </div>
           </section>
 
+          <section class="ruled" aria-labelledby="how-it-enters">
+            <div class="section-head">
+              <h2 id="how-it-enters">How the image gets into Svgify</h2>
+            </div>
+            <div class="prose">
+              <p>
+                There are three ways to get the image in: the file picker, dragging a
+                file onto the window, and pasting with <kbd>Ctrl+V</kbd> (<kbd>Cmd+V</kbd>
+                on a Mac). All three take a file already on your computer. None of them
+                accepts an address, so Svgify does not fetch an image from anywhere.
+              </p>
+              <p>
+                While the image is being vectorized, the page shows a preview of the file
+                you chose, built in your browser. It is not sent anywhere else. The SVG you
+                download is also generated in the browser, from the image already there.
+              </p>
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="what-page-loads">
+            <div class="section-head">
+              <h2 id="what-page-loads">What the page can load</h2>
+            </div>
+            <div class="prose">
+              <p>
+                The page loads only its own files: the code, the styles, the fonts and the
+                site's images. The site's security header limits which addresses the page
+                can connect to, and that header is defined in <code>vercel.json</code>. A
+                request from the page to another address would be blocked by that header.
+              </p>
+            </div>
+          </section>
+
           <section class="band" aria-labelledby="what-it-proves">
             <div class="band-grid">
               <div class="text">
