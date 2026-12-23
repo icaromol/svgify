@@ -65,6 +65,10 @@
     {
       "source": "/pt/transformar-imagem-em-svg",
       "destination": "/pt/transformar-imagem-em-svg.html"
+    },
+    {
+      "source": "/pt",
+      "destination": "/pt.html"
     }
   ],
   "headers": [
