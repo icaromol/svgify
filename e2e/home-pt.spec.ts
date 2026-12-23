@@ -106,4 +106,19 @@ test("the Portuguese home shows the same figures as the English one", async ({
   for (const figure of ["988 B", "1,6 KB", "0,7 s", "11,7 s", "34,5 KB", "535"])
     await expect(results).toContainText(figure);
   await expect(page.locator(".warn")).toContainText("500");
+
+  const numbers = async (path: string) => {
+    await page.goto(path);
+    const text = await page.locator("body").innerText();
+    return [
+      ...new Set(
+        (text.match(/[0-9]+(?:[.,][0-9]+)*/g) ?? []).map((n) =>
+          n.replace(",", "."),
+        ),
+      ),
+    ].sort();
+  };
+  const en = await numbers("/");
+  expect(en.length).toBeGreaterThan(20);
+  expect(await numbers("/pt")).toEqual(en);
 });
