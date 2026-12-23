@@ -109,7 +109,7 @@ test("the Portuguese home shows the same figures as the English one", async ({
 
   const numbers = async (path: string) => {
     await page.goto(path);
-    const text = await page.locator("body").innerText();
+    const text = (await page.locator("body").textContent()) ?? "";
     return [
       ...new Set(
         (text.match(/[0-9]+(?:[.,][0-9]+)*/g) ?? []).map((n) =>
