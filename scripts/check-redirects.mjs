@@ -1,9 +1,16 @@
 // node scripts/check-redirects.mjs <base-url> (prova os 301 das PT)
 import { readFileSync } from "node:fs";
 
+const usage = "usage: node scripts/check-redirects.mjs <base-url>";
+if (["--help", "-h"].includes(process.argv[2])) {
+  console.log(usage);
+  process.exit(0);
+}
 const base = process.argv[2]?.replace(/\/+$/, "");
-if (!base)
-  throw new Error("usage: node scripts/check-redirects.mjs <base-url>");
+if (!base) {
+  console.error(usage);
+  process.exit(2);
+}
 const { redirects = [], rewrites = [] } = JSON.parse(
   readFileSync("vercel.json", "utf8"),
 );
