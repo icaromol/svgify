@@ -35,6 +35,7 @@ Every page is built by Astro (`astro/`, pinned to an exact version). `pnpm build
 - `astro check` (`pnpm check:astro`) is the linter for `.astro` files. Biome does not scan them: it reads the frontmatter wrongly and reports variables used by the template as unused. Everything else stays on Biome.
 - Debt, declared: Astro has announced that `astro check` will be discontinued. When it goes, replace it and drop the TypeScript 6 install.
 - Never write an inline `<script>` or `<style>` in a `.astro` file. Astro inlines short ones, and the CSP (`script-src 'self'`, `style-src 'self'`) blocks them in production only. `node scripts/check-dist.mjs` fails the build on any inline code in the Astro output, except the JSON-LD data block.
+- `licenses.md` is emitted by `vite.build.license` in `astro/astro.config.mjs` and `check-dist` requires it: the MIT licence of `@vercel/analytics` requires its notice to ship with the build.
 - Do not use Astro's `security.csp`: the stricter header from Vercel wins over the `<meta>`, so it adds nothing.
 - `astro.config.mjs` sets `build.assets: "assets"` so the `/assets/(.*)` cache rule in `vercel.json` applies, and `cssTarget` to Vite's own default targets, because Astro forces `esnext` and that drops the `-webkit-mask` and `light-dark()` fallbacks.
 
@@ -44,6 +45,7 @@ Each of the ten landing pages is `astro/src/content/<slug>.json` (head fields, h
 
 - **Markdown only where the normalizer says 0.** Convert a body to Markdown only if `node scripts/compare-html.mjs <build-of-main> dist` still prints 0 differences for that page. Otherwise it stays raw HTML. "It looks the same" is not a result.
 - **Add a page:** copy a `content/<slug>.json` and `.html` and a route, add the rewrite (`/<slug>` to `/<slug>.html`) in `vercel.json`, add the slug to `PAGES` in `scripts/compare-html.mjs`, and bump the page count in `scripts/check-dist.mjs`. `hreflang` and `jsonLd` are optional: `svg-converter` and `vs/pngtosvg` have no `hreflang` on purpose.
+- **New page, other lists:** a new page also goes in `public/sitemap.xml` and in the manual page lists of the e2e specs (`a11y`, `design`, `hreflang`); nothing fails if you forget them.
 - **Compare against main:** build `origin/main` into a directory, then `node scripts/compare-html.mjs <that dist> dist`. It tokenizes both, sorts attributes, collapses whitespace and compares the body in order. The only accepted differences are the hashed script and stylesheet names and `crossorigin`. `node scripts/compare-html.selftest.mjs <that dist>` shows it failing on a changed word, a removed class, another `href`, a missing section and an extra `hreflang`.
 - **PT page check:** `python3 scripts/check-pagina-pt.py dist/<slug>.html --slug <slug> --termo "<term>" --gemea <en-slug>`. It is not in CI: run it by hand on the four PT pages. It reads the emitted HTML, so it looks for the `/assets/*.js` bundle where it used to look for `/src/main.ts`.
 - **Glyphs:** `brand/scripts/build-glyphs.mjs` rewrites the `<!-- glyph:... -->` blocks in `content/converta-logo-pra-svg.html` and in the home page. `pnpm glyphs:check` fails on a stale block.

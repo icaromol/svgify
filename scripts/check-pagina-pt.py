@@ -12,7 +12,7 @@ BASE = "https://open-svgify.vercel.app"
 # Only figures that already exist in the repo may appear next to "nós".
 NOS_PERMITIDOS = {
     "16", "1.018", "1018", "150", "500", "27", "1.063", "1063",
-    # "este coracao tem 24 nos": astro/src/pages/index.astro, measured by brand/scripts/measure-art.mjs.
+    # "este coracao tem 24 nos": astro/src/pages/index.astro ("This heart is 24 nodes").
     "24",
     # "cena de pixel art, 99 nos": astro/src/pages/index.astro; also docs/product/backlog.md SVG-62 and
     # docs/product/specs/mcp-for-agents.md (svgify_trace on the same scene).
