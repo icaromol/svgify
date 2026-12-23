@@ -99,3 +99,18 @@ const inline = spawnSync(process.execPath, ["scripts/check-inline.mjs", DIST], {
   stdio: "inherit",
 });
 if (inline.status !== 0) process.exit(inline.status ?? 1);
+
+// The MIT licence of @vercel/analytics (bundled into the client script) requires its notice to ship
+// with the build. Vite only emits it when vite.build.license is set in astro/astro.config.mjs.
+const LICENSES = join(DIST, "licenses.md");
+const licenses = existsSync(LICENSES) ? readFileSync(LICENSES, "utf8") : "";
+const missing = ["@vercel/analytics", "Permission is hereby granted"].filter(
+  (needle) => !licenses.includes(needle),
+);
+if (missing.length > 0) {
+  console.error(
+    `${LICENSES} is missing or incomplete (lacks: ${missing.join(", ")}). Set vite.build.license in astro/astro.config.mjs.`,
+  );
+  process.exit(1);
+}
+console.log(`Dist check passed: ${LICENSES} carries the third-party licences.`);

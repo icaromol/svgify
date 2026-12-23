@@ -8,6 +8,7 @@ export default defineConfig({
   build: { format: "file", assets: "assets" },
   vite: {
     build: {
+      license: { fileName: "licenses.md" },
       // Astro forces target "esnext", which drops -webkit-mask and the light-dark() fallbacks.
       // These are Vite's own default targets.
       cssTarget: [
