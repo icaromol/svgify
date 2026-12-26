@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.6.0](https://github.com/icaromol/svgify/compare/v1.5.0...v1.6.0) (2026-12-26)
+
+
+### Features
+
+* add privacy check pages in English and Portuguese ([#59](https://github.com/icaromol/svgify/issues/59)) ([67d796f](https://github.com/icaromol/svgify/commit/67d796f035ecbf37f3da86a5d000be5805faaea0))
+* build the home page with astro ([#62](https://github.com/icaromol/svgify/issues/62)) ([00b5dba](https://github.com/icaromol/svgify/commit/00b5dba36c4b0fce4a39a2b2eac49a55d795d0b8))
+* build the landing pages with astro from page data ([#64](https://github.com/icaromol/svgify/issues/64)) ([fb59087](https://github.com/icaromol/svgify/commit/fb59087da5e0ea007fe276551e15e1f67a6733fc))
+* let the maintainer keep their own visits out of the page-view count ([#48](https://github.com/icaromol/svgify/issues/48)) ([50fe993](https://github.com/icaromol/svgify/commit/50fe99368236d30203f64661d80283dfaf183c0c))
+* serve the portuguese pages under /pt with a 301 and add a portuguese home ([#65](https://github.com/icaromol/svgify/issues/65)) ([97fbd04](https://github.com/icaromol/svgify/commit/97fbd04074a23969b691b8708c094678f68da379))
+
+
+### Bug Fixes
+
+* declare window.__workers once with the same type in both e2e specs ([#57](https://github.com/icaromol/svgify/issues/57)) ([323ac3c](https://github.com/icaromol/svgify/commit/323ac3c5e8ed7f7ebf62aa00caf80f40c93105a8))
+* fall back to the pixel route only when the WASM cannot decode the JPEG ([#60](https://github.com/icaromol/svgify/issues/60)) ([1af60a7](https://github.com/icaromol/svgify/commit/1af60a7662e2201d7ee6992b4c8d42bbb7a3e1cc))
+* strip the maintainer's home path from the vendored Inkvec WASM ([#47](https://github.com/icaromol/svgify/issues/47)) ([1b8fe3e](https://github.com/icaromol/svgify/commit/1b8fe3e3e97462c63c60dd567c685e8dea03b6f5))
+
+
+### Performance Improvements
+
+* terminate the idle trace worker after five minutes ([#56](https://github.com/icaromol/svgify/issues/56)) ([25f5bc0](https://github.com/icaromol/svgify/commit/25f5bc0a6c851360e290839b7f86418216f68a99))
+
 ## [1.5.0](https://github.com/icaromol/svgify/compare/v1.4.0...v1.5.0) (2026-12-18)
 
 
