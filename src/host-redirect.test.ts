@@ -60,10 +60,15 @@ describe("open-svgify.vercel.app moved to svgify.mcpic.app", () => {
     }
   });
 
-  it("keeps the old Portuguese slugs landing on a /pt page", () => {
-    expect(redirect(OLD_HOST, "/verificar-privacidade")).toEqual({
+  it.each([
+    "converta-logo-pra-svg",
+    "verificar-privacidade",
+    "converter-png-para-svg",
+    "transformar-imagem-em-svg",
+  ])("301s the old Portuguese slug %s straight to the new host", (slug) => {
+    expect(redirect(OLD_HOST, `/${slug}`)).toEqual({
       status: 301,
-      location: "/pt/verificar-privacidade",
+      location: `${NEW_ORIGIN}/pt/${slug}`,
     });
   });
 

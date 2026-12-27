@@ -14,44 +14,57 @@ if (!base) {
 const { redirects = [], rewrites = [] } = JSON.parse(
   readFileSync("vercel.json", "utf8"),
 );
-// Rules with `has` only apply to one host; the PT 301s apply everywhere.
-const slugs = redirects.filter((rule) => !rule.has);
+// On a host named by `has` its own rules win; elsewhere (preview) the global ones.
+const { hostname } = new URL(base);
+const hostRules = redirects.filter((rule) =>
+  rule.has?.some((h) => h.type === "host" && h.value === hostname),
+);
+const hostSlugs = hostRules.filter((rule) => !rule.source.includes(":"));
+const oldHost = hostSlugs.length > 0;
+const slugs = oldHost ? hostSlugs : redirects.filter((rule) => !rule.has);
 if (!slugs.length) throw new Error("no redirects in vercel.json");
 const head = async (path) =>
-  fetch(base + path, { method: "HEAD", redirect: "manual" });
+  fetch(new URL(path, `${base}/`), { method: "HEAD", redirect: "manual" });
 let err = 0;
-for (const rule of slugs) {
-  const first = await head(rule.source),
+const fail = (message) => {
+  console.log(`FAIL ${message}`);
+  err++;
+};
+const checkRedirect = async (source, status, destination) => {
+  const first = await head(source),
     location = first.headers.get("location");
-  if (first.status !== 301) {
-    console.log(`FAIL ${rule.source}: ${first.status} (not 301)`);
-    err++;
+  if (first.status !== status) {
+    fail(`${source}: ${first.status} (not ${status})`);
   }
-  if (location !== rule.destination) {
-    console.log(
-      `FAIL ${rule.source}: wants ${rule.destination}, got ${location}`,
-    );
-    err++;
+  if (location !== destination) {
+    fail(`${source}: wants ${destination}, got ${location}`);
   }
-  const second = await head(rule.destination),
+  const second = await head(destination),
     type = second.headers.get("content-type") ?? "";
   if (second.status !== 200) {
-    console.log(`FAIL ${rule.destination}: ${second.status}`);
-    err++;
+    fail(`${destination}: ${second.status}`);
   }
   if (!type.startsWith("text/html")) {
-    console.log(`FAIL ${rule.destination}: type ${type}`);
-    err++;
+    fail(`${destination}: type ${type}`);
   }
+};
+for (const rule of slugs) {
+  await checkRedirect(rule.source, 301, rule.destination);
 }
-const homeRewrite = rewrites.find((r) => r.source === "/pt");
-const home = await head("/pt");
-if (!homeRewrite) {
-  console.log("FAIL: no rewrite for /pt");
-  err++;
+if (!rewrites.some((r) => r.source === "/pt")) {
+  fail("no rewrite for /pt");
 }
-if (home.status !== 200) {
-  console.log("FAIL /pt: ", home.status);
-  err++;
+if (oldHost) {
+  const generic = hostRules.find((rule) => rule.source.startsWith("/:path("));
+  if (generic) {
+    await checkRedirect("/pt", 308, generic.destination.replace(":path", "pt"));
+  } else {
+    fail("no generic redirect for the old host");
+  }
+} else {
+  const home = await head("/pt");
+  if (home.status !== 200) {
+    fail(`/pt: ${home.status}`);
+  }
 }
 if (err) process.exit(1);

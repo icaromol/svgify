@@ -6,6 +6,30 @@
   "redirects": [
     {
       "source": "/converta-logo-pra-svg",
+      "has": [{ "type": "host", "value": "open-svgify.vercel.app" }],
+      "destination": "https://svgify.mcpic.app/pt/converta-logo-pra-svg",
+      "statusCode": 301
+    },
+    {
+      "source": "/verificar-privacidade",
+      "has": [{ "type": "host", "value": "open-svgify.vercel.app" }],
+      "destination": "https://svgify.mcpic.app/pt/verificar-privacidade",
+      "statusCode": 301
+    },
+    {
+      "source": "/converter-png-para-svg",
+      "has": [{ "type": "host", "value": "open-svgify.vercel.app" }],
+      "destination": "https://svgify.mcpic.app/pt/converter-png-para-svg",
+      "statusCode": 301
+    },
+    {
+      "source": "/transformar-imagem-em-svg",
+      "has": [{ "type": "host", "value": "open-svgify.vercel.app" }],
+      "destination": "https://svgify.mcpic.app/pt/transformar-imagem-em-svg",
+      "statusCode": 301
+    },
+    {
+      "source": "/converta-logo-pra-svg",
       "destination": "/pt/converta-logo-pra-svg",
       "statusCode": 301
     },
