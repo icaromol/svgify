@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/icaromol/svgify/compare/v1.6.0...v1.7.0) (2026-12-27)
+
+
+### Features
+
+* **redirect:** redirect open-svgify.vercel.app to svgify.mcpic.app ([#66](https://github.com/icaromol/svgify/issues/66)) ([e2f1700](https://github.com/icaromol/svgify/commit/e2f17006c7764373c9e5832f452740e05e734079))
+
 ## [1.6.0](https://github.com/icaromol/svgify/compare/v1.5.0...v1.6.0) (2026-12-26)
 
 
