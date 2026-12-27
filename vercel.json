@@ -23,6 +23,12 @@
       "source": "/transformar-imagem-em-svg",
       "destination": "/pt/transformar-imagem-em-svg",
       "statusCode": 301
+    },
+    {
+      "source": "/:path((?!google[^/]*\\.html$).*)",
+      "has": [{ "type": "host", "value": "open-svgify.vercel.app" }],
+      "destination": "https://svgify.mcpic.app/:path",
+      "permanent": true
     }
   ],
   "rewrites": [

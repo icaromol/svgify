@@ -14,11 +14,13 @@ if (!base) {
 const { redirects = [], rewrites = [] } = JSON.parse(
   readFileSync("vercel.json", "utf8"),
 );
-if (!redirects.length) throw new Error("no redirects in vercel.json");
+// Rules with `has` only apply to one host; the PT 301s apply everywhere.
+const slugs = redirects.filter((rule) => !rule.has);
+if (!slugs.length) throw new Error("no redirects in vercel.json");
 const head = async (path) =>
   fetch(base + path, { method: "HEAD", redirect: "manual" });
 let err = 0;
-for (const rule of redirects) {
+for (const rule of slugs) {
   const first = await head(rule.source),
     location = first.headers.get("location");
   if (first.status !== 301) {
